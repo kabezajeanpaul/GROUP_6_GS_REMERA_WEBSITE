@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>GS Remera TSS Accounting System</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<style>
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#f5f7fa;
+color:#333;
+}
+
+/* HEADER */
+
+header{
+background:linear-gradient(13deg,#004080,#0073e6);
+color:white;
+text-align:center;
+padding-bottom:10px;
+}
+
+nav{
+display:flex;
+justify-content:center;
+align-items:center;
+flex-wrap:wrap;
+background:white;
+box-shadow:0 2px 5px rgba(0,0,0,0.1);
+position:sticky;
+top:0;
+z-index:100;
+}
+
+nav a{
+padding:15px 20px;
+text-decoration:none;
+color:#333;
+font-weight:bold;
+}
+
+nav a:hover{
+color:#0073e6;
+}
+
+/* LOGIN */
+
+.login-box{
+max-width:400px;
+margin:50px auto;
+background:white;
+padding:30px;
+border-radius:12px;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+text-align:center;
+}
+
+input,
+select,
+button{
+padding:12px;
+margin:8px;
+border-radius:6px;
+border:1px solid #ccc;
+}
+
+input,
+select{
+width:90%;
+}
+
+button{
+background:#0d6efd;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+button:hover{
+background:#0056cc;
+}
+
+/* DASHBOARD */
+
+.container{
+max-width:1200px;
+margin:auto;
+padding:20px;
+}
+
+.card{
+background:white;
+padding:10px;
+margin:10px auto;
+border-radius:10px;
+box-shadow:0 2px 6px rgba(0,0,0,0.1);
+max-width:250px;
+text-align:center;
+}
+
+.card img{
+width:100%;
+height:150px;
+object-fit:cover;
+border-radius:10px;
+}
+
+#balance{
+font-size:24px;
+font-weight:bold;
+margin:20px 0;
+text-align:center;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:20px;
+background:white;
+}
+
+th{
+background:#f1f1f1;
+font-size:18px;
+}
+
+th,td{
+border:1px solid #ddd;
+padding:12px;
+text-align:center;
+}
+
+.delete-btn{
+background:red;
+color:white;
+}
+
+.logout-btn{
+background:#dc3545;
+}
+
+.summary-box{
+display:flex;
+justify-content:center;
+gap:30px;
+margin:20px 0;
+flex-wrap:wrap;
+}
+
+.summary-card{
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 2px 8px rgba(0,0,0,0.1);
+font-weight:bold;
+min-width:250px;
+max-height:300px;
+overflow:auto;
+}
+
+.pdf-btn{
+background:linear-gradient(to right,#ff9800,#ff5722);
+}
+
+.save-btn{
+background:green;
+}
+
+/* DARK MODE */
+
+body.dark{
+background:#0f172a;
+color:#e2e8f0;
+}
+
+body.dark .card,
+body.dark .summary-card,
+body.dark table,
+body.dark .login-box{
+background:#1e293b;
+color:#e2e8f0;
+}
+
+body.dark nav{
+background:#0b1220;
+}
+
+body.dark th{
+background:#334155;
+}
+
+body.dark input,
+body.dark select{
+background:#0b1220;
+color:white;
+border:1px solid #334155;
+}
+/* FOOTER */
+
+.footer{
+background:#00264d;
+color:white;
+padding:40px 20px;
+margin-top:40px;
+}
+
+.footer-container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:20px;
+max-width:1100px;
+margin:auto;
+}
+
+.footer-box a{
+color:#ccc;
+text-decoration:none;
+}
+
+.footer-box a:hover{
+color:white;
+}
+
+.footer-bottom{
+text-align:center;
+margin-top:20px;
+border-top:1px solid #444;
+padding-top:10px;
+}
+
+
+</style>
+</head>
+
+<body>
+
+
+<header>
+
+<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 20px;">
+
+<a href="index.html">
+<img src="LOG0.png" width="90" height="70">
+</a>
+
+<div style="font-size:28px;font-weight:bold;">
+GS REMERA / TSS
+</div>
+
+<img src="motto.png" width="90" height="70">
+
+</div>
+
+<p style="font-size:14px;margin:5px 0;">
+Empowering Students with Knowledge and Skills
+</p>
+
+</header>
+
+<nav>
+
+<a href="index.html">Home</a>
+<a href="Departments.html">Departments</a>
+<a href="stakeholders.html">Stakeholder</a>
+<a href="account.html" class="active">Accounting</a>
+<a href="login.html">Marks Portal</a>
+<a href="contact.html">Contact</a>
+<a href="events.html">Events & Publication</a>
+<button style="text-align: right;" onclick="toggleDarkMode()" style="width:150px;">
+🌙 Dark Mode
+</button>
+
+</nav>
+
+
+
+
+
+<!-- LOGIN -->
+
+<div id="loginSection" class="login-box">
+
+<h2 style="color:#0d6efd;">
+Accountant Login
+</h2>
+
+<input type="text" id="username" placeholder="Username">
+
+<input type="password" id="password" placeholder="Password">
+
+<br>
+
+<button onclick="login()">
+Login
+</button>
+
+<p id="loginError" style="color:red;font-weight:bold;"></p>
+
+</div>
+
+<!-- DASHBOARD -->
+
+<div id="dashboard" style="display:none;">
+
+<div class="container">
+
+<div class="card">
+<img src="contabure.jpeg" alt="Accounting">
+</div>
+
+<h2 style="text-align:center;color:blue;">
+Accounting Dashboard
+</h2>
+
+<div id="balance">
+Net Balance: 0 RWF
+</div>
+
+<div style="text-align:center;">
+
+<input type="text" id="desc" placeholder="Description">
+
+<input type="number" id="amount" placeholder="Amount">
+
+<input type="date" id="date">
+
+<select id="type">
+
+<option value="income">Income</option>
+<option value="expense">Expense</option>
+
+</select>
+
+<br>
+
+<button onclick="addTransaction()">
+Add Transaction
+</button>
+
+<button class="logout-btn" onclick="logout()">
+Logout
+</button>
+
+</div>
+
+<table>
+
+<thead>
+
+<tr>
+<th>Description</th>
+<th>Amount</th>
+<th>Type</th>
+<th>Date</th>
+<th>Action</th>
+</tr>
+
+</thead>
+
+<tbody id="tableBody"></tbody>
+
+</table>
+
+<br><br>
+
+<canvas id="myChart" height="100"></canvas>
+
+<!-- STUDENTS PAYMENT -->
+
+<h2 style="text-align:center;color:#0073e6;margin-top:40px;">
+Students Payment System
+</h2>
+
+<div style="text-align:center;">
+
+<button onclick="addStudent()">
+➕ Add Student
+</button>
+
+<button class="save-btn" onclick="saveStudentsData()">
+💾 Save Students
+</button>
+
+</div>
+
+<div class="summary-box">
+
+<div class="summary-card">
+
+<h3>Paid Students</h3>
+
+<p>
+Total:
+<span id="paidCount">0</span>
+</p>
+
+<div id="paidNames"></div>
+
+</div>
+
+<div class="summary-card">
+
+<h3>Unpaid Students</h3>
+
+<p>
+Total:
+<span id="unpaidCount">0</span>
+</p>
+
+<div id="unpaidNames"></div>
+
+</div>
+
+</div>
+
+<table>
+
+<thead>
+
+<tr>
+<th>Student Name</th>
+<th>Amount Paid</th>
+<th>Status</th>
+<th>Payment Method</th>
+<th>Action</th>
+</tr>
+
+</thead>
+
+<tbody id="studentTable"></tbody>
+
+</table>
+
+<br>
+
+<div style="text-align:center;">
+
+<button onclick="printPage()">
+🖨 Print
+</button>
+
+<button class="pdf-btn" onclick="downloadPDF()">
+📥 Download PDF
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+/* LOGIN */
+
+const correctUsername = "accountant";
+const correctPassword = "1234";
+
+function login(){
+
+let username = document.getElementById("username").value;
+let password = document.getElementById("password").value;
+let error = document.getElementById("loginError");
+
+if(username === correctUsername && password === correctPassword){
+
+localStorage.setItem("loggedIn","true");
+
+document.getElementById("loginSection").style.display = "none";
+document.getElementById("dashboard").style.display = "block";
+
+displayTable();
+updateBalance();
+updateChart();
+displayStudents();
+
+}else{
+
+error.innerHTML = "❌ Username cyangwa Password ntabwo ari byo.";
+
+}
+
+}
+
+function logout(){
+
+localStorage.removeItem("loggedIn");
+
+document.getElementById("dashboard").style.display = "none";
+document.getElementById("loginSection").style.display = "block";
+
+}
+
+if(localStorage.getItem("loggedIn") === "true"){
+
+document.getElementById("loginSection").style.display = "none";
+document.getElementById("dashboard").style.display = "block";
+
+}
+
+/* DARK MODE */
+
+function toggleDarkMode(){
+
+document.body.classList.toggle("dark");
+
+if(document.body.classList.contains("dark")){
+localStorage.setItem("theme","dark");
+}else{
+localStorage.setItem("theme","light");
+}
+
+}
+
+window.onload = function(){
+
+let theme = localStorage.getItem("theme");
+
+if(theme === "dark"){
+document.body.classList.add("dark");
+}
+
+};
+
+/* ACCOUNTING */
+
+let transactions =
+JSON.parse(localStorage.getItem("transactions")) || [];
+
+function saveData(){
+
+localStorage.setItem(
+"transactions",
+JSON.stringify(transactions)
+);
+
+}
+
+function addTransaction(){
+
+let desc = document.getElementById("desc").value;
+let amount = Number(document.getElementById("amount").value);
+let date = document.getElementById("date").value;
+let type = document.getElementById("type").value;
+
+if(desc === "" || date === "" || amount <= 0){
+
+alert("Shyiramo amakuru yose neza!");
+return;
+
+}
+
+transactions.push({
+desc,
+amount,
+type,
+date
+});
+
+saveData();
+
+displayTable();
+updateBalance();
+updateChart();
+
+document.getElementById("desc").value = "";
+document.getElementById("amount").value = "";
+document.getElementById("date").value = "";
+
+}
+
+function deleteRow(index){
+
+transactions.splice(index,1);
+
+saveData();
+
+displayTable();
+updateBalance();
+updateChart();
+
+}
+
+function displayTable(){
+
+let table = document.getElementById("tableBody");
+
+table.innerHTML = "";
+
+transactions.forEach((t,index)=>{
+
+table.innerHTML += `
+
+<tr>
+<td>${t.desc}</td>
+<td>${t.amount} RWF</td>
+<td>${t.type}</td>
+<td>${t.date}</td>
+
+<td>
+<button class="delete-btn" onclick="deleteRow(${index})">
+Delete
+</button>
+</td>
+
+</tr>
+
+`;
+
+});
+
+}
+
+function updateBalance(){
+
+let total = 0;
+
+transactions.forEach(t=>{
+
+if(t.type === "income"){
+total += t.amount;
+}else{
+total -= t.amount;
+}
+
+});
+
+let bal = document.getElementById("balance");
+
+bal.innerHTML = "Net Balance: " + total + " RWF";
+
+bal.style.color = total >= 0 ? "green" : "red";
+
+}
+
+/* CHART */
+
+let chart;
+
+function updateChart(){
+
+let income = 0;
+let expense = 0;
+
+transactions.forEach(t=>{
+
+if(t.type === "income"){
+income += t.amount;
+}else{
+expense += t.amount;
+}
+
+});
+
+let ctx =
+document.getElementById("myChart").getContext("2d");
+
+if(chart){
+chart.destroy();
+}
+
+chart = new Chart(ctx,{
+
+type:"bar",
+
+data:{
+labels:["Income","Expense"],
+
+datasets:[{
+label:"Money Flow",
+data:[income,expense],
+backgroundColor:["green","red"]
+}]
+}
+
+});
+
+}
+
+/* STUDENTS */
+
+let students =
+JSON.parse(localStorage.getItem("students")) || [];
+
+function saveStudents(){
+
+localStorage.setItem(
+"students",
+JSON.stringify(students)
+);
+
+}
+
+function saveStudentsData(){
+
+saveStudents();
+
+alert("✅ Students saved successfully!");
+
+}
+
+function displayStudents(){
+
+let table = document.getElementById("studentTable");
+
+table.innerHTML = "";
+
+let paid = 0;
+let unpaid = 0;
+
+let paidNames = "";
+let unpaidNames = "";
+
+students.forEach((s,index)=>{
+
+if(s.status === "Paid"){
+
+paid++;
+paidNames += "✅ " + s.name + "<br>";
+
+}else{
+
+unpaid++;
+unpaidNames += "❌ " + s.name + "<br>";
+
+}
+
+table.innerHTML += `
+
+<tr>
+
+<td>${s.name}</td>
+<td>${s.amount} RWF</td>
+<td>${s.status}</td>
+<td>${s.method}</td>
+
+<td>
+
+<button onclick="markPaid(${index})">
+Mark Paid
+</button>
+
+<button class="delete-btn"
+onclick="deleteStudent(${index})">
+Delete
+</button>
+
+</td>
+
+</tr>
+
+`;
+
+});
+
+document.getElementById("paidCount").innerHTML = paid;
+document.getElementById("unpaidCount").innerHTML = unpaid;
+
+document.getElementById("paidNames").innerHTML = paidNames;
+document.getElementById("unpaidNames").innerHTML = unpaidNames;
+
+}
+
+function addStudent(){
+
+let name =
+prompt("Shyiramo izina ry'umunyeshuri:");
+
+if(name === null || name.trim() === ""){
+return;
+}
+
+students.push({
+
+name:name,
+amount:0,
+status:"Unpaid",
+method:"-"
+
+});
+
+saveStudents();
+
+displayStudents();
+
+alert("✅ Student added successfully!");
+
+}
+
+function markPaid(index){
+
+let amount =
+prompt("Shyiramo amafaranga yishyuwe:");
+
+let method =
+prompt("Shyiramo uburyo bwo kwishyura:");
+
+if(amount !== null && method !== null){
+
+students[index].amount = amount;
+students[index].status = "Paid";
+students[index].method = method;
+
+saveStudents();
+
+displayStudents();
+
+alert("✅ Payment saved successfully!");
+
+}
+
+}
+
+function deleteStudent(index){
+
+let confirmDelete =
+confirm("Urashaka gusiba uyu munyeshuri?");
+
+if(confirmDelete){
+
+students.splice(index,1);
+
+saveStudents();
+
+displayStudents();
+
+alert("✅ Student deleted!");
+
+}
+
+}
+
+/* PRINT */
+
+function printPage(){
+window.print();
+}
+
+/* PDF */
+
+async function downloadPDF(){
+
+const { jsPDF } = window.jspdf;
+
+const doc = new jsPDF();
+
+doc.setFontSize(18);
+
+doc.text(
+"GS REMERA TSS - Accounting Report",
+20,
+20
+);
+
+doc.setFontSize(12);
+
+let today = new Date();
+
+doc.text(
+"Generated on: " + today.toLocaleDateString(),
+20,
+30
+);
+
+let y = 45;
+
+transactions.forEach((t)=>{
+
+doc.text(
+`${t.desc} | ${t.amount} RWF | ${t.type} | ${t.date}`,
+20,
+y
+);
+
+y += 10;
+
+if(y > 270){
+doc.addPage();
+y = 20;
+}
+
+});
+
+doc.save("Accounting_Report.pdf");
+
+}
+
+/* LOAD */
+
+displayTable();
+updateBalance();
+updateChart();
+displayStudents();
+
+</script>
+
+</body>
+
+<footer class="footer">
+   <div id="clock" style="text-align: center;"></div>
+  <div class="footer-container">
+
+    <div class="footer-box">
+   
+
+      <h3>GS Remera TSS</h3>
+
+      <p>
+        Empowering students with knowledge, skills,
+        and values for a better future.
+      </p>
+
+    </div>
+
+    <div class="footer-box">
+
+      <h3>Quick Links</h3>
+
+      <a href="index.html">Home</a><br>
+      <a href="Departments.html">Departments</a><br>
+      <a href="stakeholder.html">Stakeholder</a><br>
+      <a href="location.html">Location</a><br>
+      <a href="ORGANISATION.HTML">School Organisation</a><br>
+      <a href="info.html">Infographic</a>
+
+    </div>
+
+    <div class="footer-box">
+
+      <h3>Contact Us</h3>
+
+      <p>📍 Rulindo District, Rwanda</p>
+      <p>📞 +250 798390856</p>
+      <p>📧 gsremera@email.com</p>
+
+    </div>
+
+    <div class="footer-box">
+
+      <h3>Follow Us</h3>
+
+     <a href="https://facebook.com">
+  <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" width="40" style="margin-right:20px;">
+</a>
+
+<a href="https://twitter.com">
+  <img src="https://cdn-icons-png.flaticon.com/512/733/733579.png" width="40" style="margin-right:20px;">
+</a>
+
+<a href="https://youtube.com">
+  <img src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png" width="40"></a>
+
+
+<a href="GAME.HTML" style="display:flex; align-items:center; gap:8px; text-decoration:none;">
+  <img src="caricon.png" width="40" alt="Game Icon">
+
+</a>
+
+
+    </div>
+
+  </div>
+<p style="text-align: center;"><a  STyLE="text-decoration: none;" href="admin staff.HTML">ADMIN STAFF</a></p>
+  <div class="footer-bottom">
+    <p>&copy; 2026 GS Remera TSS | All Rights Reserved</p>
+  </div>
+  
+
+
+</footer>
+</html>

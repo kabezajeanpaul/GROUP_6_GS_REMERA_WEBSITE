@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GS Remera TSS</title>
+  <style>
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f5f7fa;
+      color: #333;
+    }
+
+    header {
+      background: linear-gradient(135deg, #004080, #0073e6);
+      color: white;
+      padding: 0px 0px;
+      text-align: center;
+      animation: fadeIn 1s ease-in;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      background: #ffffff;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+    }
+
+    nav a {
+      padding: 15px 20px;
+      text-decoration: none;
+      color: #333;
+      font-weight: bold;
+    }
+
+    nav a:hover { color: #0073e6; }
+
+    .container {
+      max-width: 1100px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      margin: 20px 0;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      animation: fadeUp 1s ease;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .department {
+      background: #e6f0ff;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+      transition: transform 0.3s;
+    }
+
+    .department:hover { transform: translateY(-5px); }
+
+    .gallery img {
+      width: 100%;
+      border-radius: 10px;
+    }
+
+    .login-box {
+      max-width: 400px;
+      margin: auto;
+      text-align: center;
+    }
+
+    input {
+      width: 90%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      padding: 10px 20px;
+      background: #0073e6;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    button:hover { background: #005bb5; }
+
+  .footer {
+    background: #00264d;
+    color: white;
+    padding: 40px 20px;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.footer-box h3 {
+    margin-bottom: 10px;
+}
+
+.footer-box a {
+    color: #ccc;
+    text-decoration: none;
+}
+
+.footer-box a:hover {
+    color: #fff;
+}
+nav a.active::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:0px;
+    width:100%;
+    height:3px;
+    background:#0073e6;
+    border-radius:2px;
+}
+.footer-bottom {
+    text-align: center;
+    margin-top: 20px;
+    border-top: 1px solid #444;
+    padding-top: 10px;
+    font-size: 14px;
+}
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* ================= DARK MODE ================= */
+
+body.dark{
+background:#0f172a;
+color:#e2e8f0;
+}
+
+body.dark .box,
+body.dark .card,
+body.dark .topbar,
+body.dark .form-box,
+body.dark table,
+body.dark .chart-box,
+body.dark .box-item{
+background:#1e293b;
+color:#e2e8f0;
+box-shadow:0 0 10px rgba(0,0,0,0.4);
+}
+
+body.dark input,
+body.dark select{
+background:#0b1220;
+color:white;
+border:1px solid #334155;
+}
+
+body.dark nav{
+background:#0b1220;
+}
+
+body.dark th{
+background:#334155;
+}
+
+body.dark button{
+background:#3b82f6;
+}
+
+body.dark button:hover{
+background:#2563eb;
+}
+  </style>
+</head>
+<body>
+<header>
+  <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 20px;">
+    
+   
+    <img src="LOG0.png" width="90" height="70">
+
+    <div style="font-size: 28px; font-weight: bold; text-align: center;">
+      GS REMERA / TSS
+    </div>
+
+    <img src="motto.png" width="90" height="70">
+
+  </div>
+
+  
+  <p style="font-size: 14px; margin: 5px 0;">
+    Empowering Students with Knowledge and Skills
+  </p>
+</header>
+
+   <nav>
+        <a href="index.html">Home</a>
+<a href="Departments.html">Departments</a>
+<a href="stakeholders.html">Stakeholder</a>
+<a href="account.html">Acounting</a>
+<a href="login.html">Marks Portal</a>
+<a href="contact.html">Contact</a>
+<a href="events.html">Events&Publication</a>
+<button style="text-align: right;" onclick="toggleDarkMode()" style="width:150px;">
+🌙 Dark Mode
+</button>
+    </nav>
+    <DIV class="" STYLE="text-align: center;">
+        <h2 STYLE="text-align: center; color: #0073e6;">ABAUT THE PRIMARY SCHOOL</h2>
+        <P ><H5 >EXAMPLE OF PRIMARY STUDENTS IMAGE</H5></P>
+        <img src="top_image.png"/>
+        
+       
+    </DIV>
+    <div class="card">
+    <H3 STYLE="text-align: center; color: #0073e6;">OTHER INFORMATION</H3>
+    <p style="text-align: center;">The primary level provides fundamental education.
+       Learners are taught reading, writing, arithmetic, and general knowledge.
+        The department emphasizes discipline, critical thinking, and basic life skills.
+         It is also important for building a strong academic background for secondary education.
+       
+      </p>
+    </div>
+ <div style="text-align:center; max-width:800px; margin:auto;">
+
+  <h2 style="color:blue;">OBJECTIVES</h2>
+
+  <ol style="
+    text-align:left;
+    display:inline-block;
+    font-size:18px;
+    line-height:1.8;
+  ">
+    <li>To build strong basic skills in reading, writing, and arithmetic</li>
+<li>To develop learners’ knowledge in languages, science, and mathematics</li>
+<li>To prepare students for national examinations</li>
+<li>To promote discipline, values, and good behavior</li>
+  </ol>
+
+</div>
+           <button class="back-btn" onclick="goBack()">Back</button>
+            <script>
+            function goBack() {
+    window.history.back();
+}
+function toggleDarkMode(){
+document.body.classList.toggle("dark");
+
+if(document.body.classList.contains("dark")){
+localStorage.setItem("theme","dark");
+}else{
+localStorage.setItem("theme","light");
+}
+}
+
+/* AUTO LOAD THEME */
+window.onload = function(){
+
+let theme = localStorage.getItem("theme");
+
+if(theme === "dark"){
+document.body.classList.add("dark");
+}
+}</script>
+</body>
+
+<footer class="footer">
+   <div id="clock" style="text-align: center;"></div>
+  <div class="footer-container">
+
+    <div class="footer-box">
+   
+
+      <h3>GS Remera TSS</h3>
+
+      <p>
+        Empowering students with knowledge, skills,
+        and values for a better future.
+      </p>
+
+    </div>
+
+    <div class="footer-box">
+
+      <h3>Quick Links</h3>
+
+      <a href="index.html">Home</a><br>
+      <a href="Departments.html">Departments</a><br>
+      <a href="stakeholder.html">Stakeholder</a><br>
+      <a href="location.html">Location</a><br>
+      <a href="ORGANISATION.HTML">School Organisation</a><br>
+      <a href="info.html">Infographic</a>
+
+    </div>
+
+    <div class="footer-box">
+
+      <h3>Contact Us</h3>
+
+      <p>📍 Rulindo District, Rwanda</p>
+      <p>📞 +250 798390856</p>
+      <p>📧 gsremera@email.com</p>
+
+    </div>
+
+    <div class="footer-box">
+
+      <h3>Follow Us</h3>
+
+     <a href="https://facebook.com">
+  <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" width="40" style="margin-right:20px;">
+</a>
+
+<a href="https://twitter.com">
+  <img src="https://cdn-icons-png.flaticon.com/512/733/733579.png" width="40" style="margin-right:20px;">
+</a>
+
+<a href="https://youtube.com">
+  <img src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png" width="40"></a>
+
+
+<a href="GAME.HTML" style="display:flex; align-items:center; gap:8px; text-decoration:none;">
+  <img src="caricon.png" width="40" alt="Game Icon">
+
+</a>
+
+
+    </div>
+
+  </div>
+<p style="text-align: center;"><a  STyLE="text-decoration: none;" href="admin staff.HTML">ADMIN STAFF</a></p>
+  <div class="footer-bottom">
+    <p>&copy; 2026 GS Remera TSS | All Rights Reserved</p>
+  </div>
+  
+
+
+</footer>
+
+</html>

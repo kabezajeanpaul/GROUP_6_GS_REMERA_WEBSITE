@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stakeholders Overview</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:#f5f7fa;
+}
+
+/* HEADER */
+
+/* TABS */
+.tabs{
+    display:flex;
+    justify-content:center;
+    background:#e2e8f0;
+}
+
+.tabs button{
+    padding:15px;
+    border:none;
+    cursor:pointer;
+    background:none;
+    font-weight:bold;
+}
+
+.tabs button:hover{
+    background:#cbd5e1;
+}
+
+/* CONTENT */
+.content{
+    width:85%;
+    margin:30px auto;
+    display:none;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 3px 10px rgba(0,0,0,0.1);
+}
+
+.active{
+    display:block;
+}
+
+/* CARD STYLE */
+.card{
+    padding:15px;
+    border-left:5px solid #1e3a8a;
+    margin-bottom:15px;
+    background:#f8fafc;
+}
+
+h3{
+    margin:0;
+    color:#1e3a8a;
+}
+
+    .footer{
+      background:#00264d;
+      color:white;
+      padding:40px 20px;
+      margin-top:30px;
+    }
+
+    .footer-container{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+      gap:20px;
+      max-width:1100px;
+      margin:auto;
+    }
+
+    .footer-box h3{
+      margin-bottom:10px;
+    }
+
+    .footer-box a{
+      color:#ccc;
+      text-decoration:none;
+    }
+
+    .footer-box a:hover{
+      color:#fff;
+    }
+
+    .footer-bottom{
+      text-align:center;
+      margin-top:20px;
+      border-top:1px solid #444;
+      padding-top:10px;
+      font-size:14px;
+    }
+
+
+       html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      margin:0;
+      font-family:Arial, sans-serif;
+      background:#f8f8f8;
+      color:#333;
+    }
+
+    header{
+      background:linear-gradient(13deg,#004080,#0073e6);
+      color:white;
+      text-align:center;
+      animation:fadeIn 1s ease-in;
+    }
+
+    nav{
+      display:flex;
+      justify-content:center;
+      flex-wrap:wrap;
+      background:#ebe7e7;
+      box-shadow:0 2px 5px rgba(0,0,0,0.1);
+      position:sticky;
+      top:0;
+      z-index:1000;
+    }
+
+    nav a{
+      padding:15px 20px;
+      text-decoration:none;
+      color:#0b0404;
+      font-weight:bold;
+      position:relative;
+      display:inline-block;
+    }
+
+    nav a:hover{
+      color:#0073e6;
+    }
+
+    nav a.active::after{
+      content:"";
+      position:absolute;
+      left:0;
+      bottom:2px;
+      width:100%;
+      height:3px;
+      background:#0073e6;
+      border-radius:2px;
+    }
+
+    .container{
+      max-width:1100px;
+      margin:auto;
+      padding:20px;
+    }
+
+    .card{
+      background:white;
+      padding:20px;
+      margin:20px 0;
+      border-radius:12px;
+      box-shadow:0 4px 10px rgba(0,0,0,0.05);
+      animation:fadeUp 1s ease;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:20px;
+    }
+
+    .department{
+      background:#e6f0ff;
+      padding:20px;
+      border-radius:10px;
+      text-align:center;
+      transition:transform 0.3s;
+    }
+
+    .department:hover{
+      transform:translateY(-5px);
+    }
+
+    .gallery img{
+      width:100%;
+      border-radius:10px;
+    }
+
+    input{
+      width:90%;
+      padding:10px;
+      margin:10px 0;
+      border-radius:6px;
+      border:1px solid #ccc;
+    }
+
+    button{
+      padding:10px 20px;
+      background:#0073e6;
+      color:white;
+      border:none;
+      border-radius:6px;
+      cursor:pointer;
+    }
+
+    button:hover{
+      background:#005bb5;
+    }
+
+    @keyframes fadeIn{
+      from{opacity:0;}
+      to{opacity:1;}
+    }
+
+    @keyframes fadeUp{
+      from{
+        opacity:0;
+        transform:translateY(20px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    .slider{
+      width:900px;
+      height:600px;
+      position:relative;
+      margin:auto;
+      overflow:hidden;
+      border-radius:10px;
+      max-width:100%;
+    }
+
+    .slide{
+      position:absolute;
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      opacity:0;
+      transition:opacity 1s ease-in-out;
+    }
+
+    .slide.active{
+      opacity:1;
+    }
+
+    .welcome-text{
+      position:absolute;
+      top:50%;
+      left:50%;
+      transform:translate(-50%,-50%);
+      color:black;
+      font-size:42px;
+      font-weight:bold;
+      background:rgba(255,255,255,0.5);
+      padding:20px 40px;
+      border-radius:10px;
+      z-index:10;
+      text-align:center;
+      white-space:nowrap;
+    }
+
+    .mission-img{
+      display:block;
+      margin:auto;
+      max-width:100%;
+      border-radius:20px;
+    }
+
+    .footer{
+      background:#00264d;
+      color:white;
+      padding:40px 20px;
+      margin-top:30px;
+    }
+
+    .footer-container{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+      gap:20px;
+      max-width:1100px;
+      margin:auto;
+    }
+
+    .footer-box h3{
+      margin-bottom:10px;
+    }
+
+    .footer-box a{
+      color:#ccc;
+      text-decoration:none;
+    }
+
+    .footer-box a:hover{
+      color:#fff;
+    }
+
+    .footer-bottom{
+      text-align:center;
+      margin-top:20px;
+      border-top:1px solid #444;
+      padding-top:10px;
+      font-size:14px;
+    }
+
+    #clock{
+      font-size:20px;
+      font-weight:bold;
+      padding-bottom:10px;
+    }
+
+    @media(max-width:768px){
+
+      .welcome-text{
+        font-size:22px;
+        padding:10px 20px;
+        white-space:normal;
+      }
+
+      .slider{
+        height:300px;
+      }
+
+      header div{
+        flex-direction:column;
+        gap:10px;
+      }
+    }
+    /* ================= DARK MODE ================= */
+
+body.dark{
+background:#0f172a;
+color:#e2e8f0;
+}
+
+body.dark .box,
+body.dark .card,
+body.dark .topbar,
+body.dark .form-box,
+body.dark table,
+body.dark .chart-box,
+body.dark .box-item{
+background:#1e293b;
+color:#e2e8f0;
+box-shadow:0 0 10px rgba(0,0,0,0.4);
+}
+
+body.dark input,
+body.dark select{
+background:#0b1220;
+color:white;
+border:1px solid #334155;
+}
+
+body.dark nav{
+background:#0b1220;
+}
+
+body.dark th{
+background:#334155;
+}
+
+body.dark button{
+background:#3b82f6;
+}
+
+body.dark button:hover{
+background:#2563eb;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+  <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 20px;">
+
+    <a href="index.html">
+      <img src="LOG0.png" width="90" height="70" alt="Logo">
+    </a>
+
+    <div style="font-size:28px; font-weight:bold; text-align:center;">
+      GS REMERA / TSS
+    </div>
+
+    <img src="motto.png" width="90" height="70" alt="Motto">
+
+  </div>
+
+  <p style="font-size:14px; margin:5px 0;">
+    Empowering Students with Knowledge and Skills
+  </p>
+
+  <!-- LIVE CLOCK -->
+  
+</header>
+
+<nav>
+  <a href="index.html" >Home</a>
+  <a href="Departments.html">Departments</a>
+  <a href="stakeholders.html" class="active">Stakeholder</a>
+  <a href="account.html">Accounting</a>
+  <a href="login.html">Marks Portal</a>
+  <a href="contact.html">Contact</a>
+  <a href="events.html">Events & Publication</a>
+ <button style="text-align: right;" onclick="toggleDarkMode()" style="width:150px;">
+🌙 Dark Mode
+</button>
+</nav>
+<div class="tabs">
+    <button onclick="showTab('admin')">Administration</button>
+    <button onclick="showTab('users')">Users</button>
+    <button onclick="showTab('support')">Support</button>
+</div>
+
+<!-- ADMIN -->
+<div id="admin" class="content active">
+    <h2>Administration</h2>
+
+    <div class="card">
+        <h3>School Director</h3>
+        <p>Responsible for decision making and school leadership.</p>
+    </div>
+
+    <div class="card">
+        <h3>Head Teacher</h3>
+        <p>Coordinates academic activities in the school.</p>
+    </div>
+</div>
+
+<!-- USERS -->
+<div id="users" class="content">
+    <h2>System Users</h2>
+
+    <div class="card">
+        <h3>Teachers</h3>
+        <p>Enter marks, manage students and attendance.</p>
+    </div>
+
+    <div class="card">
+        <h3>Students</h3>
+        <p>Use system to view results and assignments.</p>
+    </div>
+</div>
+
+<!-- SUPPORT -->
+<div id="support" class="content">
+    <h2>Support Stakeholders</h2>
+
+    <div class="card">
+        <h3>Parents</h3>
+        <p>Monitor student progress and performance.</p>
+    </div>
+
+    <div class="card">
+        <h3>IT Department</h3>
+        <p>Maintains and secures the system.</p>
+    </div>
+</div>
+
+<div class="card" style="text-align: center;">
+  <h3 style="text-align: center; color: blue;">STRUCTURE</h3>
+  <img src="structure.png">
+  </div>
+<script>
+  function toggleDarkMode(){
+document.body.classList.toggle("dark");
+
+if(document.body.classList.contains("dark")){
+localStorage.setItem("theme","dark");
+}else{
+localStorage.setItem("theme","light");
+}
+}
+
+/* AUTO LOAD THEME */
+window.onload = function(){
+
+let theme = localStorage.getItem("theme");
+
+if(theme === "dark"){
+document.body.classList.add("dark");
+}
+}
+function showTab(tabId){
+    let contents = document.getElementsByClassName("content");
+    for(let i=0;i<contents.length;i++){
+        contents[i].classList.remove("active");
+    }
+    document.getElementById(tabId).classList.add("active");
+}
+</script>
+<footer class="footer">
+  <div class="footer-container">
+
+    
+    <div class="footer-box">
+      <h3>GS Remera TSS</h3>
+      <p>Empowering students with knowledge, skills, and values for a better future.</p>
+    </div>
+
+    <div class="footer-box">
+      <h3>Quick Links</h3>
+      <a href="index.html">Home</a><br><br>
+      <a href="Departments.html">Departments</a><br><br>
+      <a href="stakeholder.html">Stakeholder</a><br><br>
+      <a href="location.html">Location</a><br><br>
+      <a href="info.html">Infographic</a>
+    </div>
+
+    
+    <div class="footer-box">
+      <h3>Contact Us</h3>
+      <p>📍 Rulindo District, Rwanda</p>
+      <p>📞 +250 798390856</p>
+      <p>📧 gsremera@email.com</p>
+    </div>
+
+    
+    <div class="footer-box">
+      <h3>Follow Us</h3>
+  <div style="display:flex; align-items:center; gap:20px;">
+
+  <a href="https://facebook.com">
+    <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" width="40">
+  </a>
+
+  <a href="https://twitter.com">
+    <img src="https://cdn-icons-png.flaticon.com/512/733/733579.png" width="40">
+  </a>
+
+  <a href="https://youtube.com">
+    <img src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png" width="40">
+  </a>
+
+  <a href="GAME.HTML" style="display:flex; align-items:center; gap:8px; text-decoration:none; color:black;">
+    <img src="caricon.png" width="40" alt="Game Icon">
+
+  </a>
+
+</div>
+    </div>
+
+  </div>
+<p style="text-align: center;"><a  STyLE="text-decoration: none;" href="admin staff.HTML">ADMIN STAFF</a></p>
+  <div class="footer-bottom">
+    <p>&copy; 2026 GS Remera TSS | All Rights Reserved</p>
+  </div>
+</footer>
+</body>
+
+</html>

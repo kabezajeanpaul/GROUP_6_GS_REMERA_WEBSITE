@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Contact Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{ margin:0; padding:0; box-sizing:border-box; font-family:'Poppins',sans-serif; }
+
+body{
+  min-height:100vh;
+  background:#0f172a;
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  padding:40px 20px;
+  color:white;
+  overflow-x:hidden;
+}
+
+body::before{
+  content:'';
+  position:fixed;
+  width:600px; height:600px;
+  background:radial-gradient(circle, rgba(56,189,248,0.08) 0%, transparent 70%);
+  top:-100px; left:-100px; pointer-events:none;
+}
+
+body::after{
+  content:'';
+  position:fixed;
+  width:400px; height:400px;
+  background:radial-gradient(circle, rgba(99,102,241,0.08) 0%, transparent 70%);
+  bottom:-50px; right:-50px; pointer-events:none;
+}
+
+.contact-wrapper{
+  width:100%;
+  max-width:650px;
+  position:relative;
+  z-index:1;
+}
+
+.back-link{
+  display:inline-block;
+  margin-bottom:18px;
+  color:#94a3b8;
+  text-decoration:none;
+  font-size:14px;
+}
+.back-link:hover{ color:#38bdf8; }
+
+/* BOX */
+.contact-box{
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.08);
+  backdrop-filter:blur(18px);
+  border-radius:28px;
+  padding:35px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.3);
+}
+
+h1{ text-align:center; font-size:28px; margin-bottom:10px; }
+
+.sub-text{
+  text-align:center;
+  color:#94a3b8;
+  font-size:14px;
+  margin-bottom:28px;
+}
+
+.form-group{ margin-bottom:18px; }
+
+label{
+  display:block;
+  margin-bottom:7px;
+  font-size:12px;
+  color:#cbd5e1;
+  text-transform:uppercase;
+  font-weight:600;
+}
+
+input, select, textarea{
+  width:100%;
+  padding:14px;
+  border:none;
+  outline:none;
+  border-radius:14px;
+  background:white;
+  color:#111827;
+  font-size:14px;
+  font-family:'Poppins',sans-serif;
+}
+
+textarea{ min-height:120px; resize:none; }
+
+.send-btn{
+  width:100%;
+  border:none;
+  padding:15px;
+  border-radius:14px;
+  background:linear-gradient(45deg,#3b82f6,#06b6d4);
+  color:white;
+  font-size:15px;
+  font-weight:600;
+  cursor:pointer;
+  transition:.3s;
+}
+.send-btn:hover{ transform:translateY(-2px); box-shadow:0 6px 20px rgba(59,130,246,0.35); }
+
+/* SUCCESS */
+.success-state{
+  display:none;
+  text-align:center;
+}
+
+.success-icon{
+  width:80px; height:80px;
+  margin:0 auto 18px;
+  border-radius:50%;
+  border:2px solid #22c55e;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:35px;
+  background:rgba(34,197,94,0.1);
+}
+
+.success-state h2{ margin-bottom:10px; }
+.success-state p{ color:#94a3b8; margin-bottom:22px; }
+
+.back-btn{
+  display:inline-block;
+  padding:12px 24px;
+  border-radius:12px;
+  background:rgba(255,255,255,0.08);
+  color:white;
+  text-decoration:none;
+  cursor:pointer;
+  border:none;
+  font-size:14px;
+  font-family:'Poppins',sans-serif;
+}
+
+/* ── REPLY CONTAINER ── */
+.reply-container{
+  margin-top:25px;
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:24px;
+  padding:25px;
+  backdrop-filter:blur(18px);
+}
+
+.reply-container h2{
+  margin-bottom:6px;
+  font-size:20px;
+}
+
+.reply-hint{
+  font-size:12px;
+  color:#64748b;
+  margin-bottom:18px;
+}
+
+/* email filter bar */
+.email-bar{
+  display:flex;
+  gap:10px;
+  margin-bottom:18px;
+}
+
+.email-bar input{
+  flex:1;
+  padding:12px 14px;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,0.1);
+  background:rgba(255,255,255,0.07);
+  color:white;
+  font-size:13px;
+  outline:none;
+}
+.email-bar input::placeholder{ color:#475569; }
+.email-bar input:focus{ border-color:rgba(56,189,248,0.4); }
+
+.email-bar button{
+  padding:12px 18px;
+  border:none;
+  border-radius:12px;
+  background:linear-gradient(45deg,#3b82f6,#06b6d4);
+  color:white;
+  font-size:13px;
+  font-weight:600;
+  cursor:pointer;
+  white-space:nowrap;
+  font-family:'Poppins',sans-serif;
+}
+
+/* REPLY CARD */
+.reply-card{
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.07);
+  border-left:3px solid #22c55e;
+  border-radius:16px;
+  padding:18px;
+  margin-bottom:14px;
+  animation: fadeUp .4s ease;
+}
+
+@keyframes fadeUp{
+  from{ opacity:0; transform:translateY(10px); }
+  to  { opacity:1; transform:translateY(0);    }
+}
+
+.reply-card h4{
+  color:#38bdf8;
+  margin-bottom:8px;
+  font-size:14px;
+}
+
+.reply-card p{
+  color:white;
+  line-height:1.65;
+  margin-bottom:10px;
+  font-size:14px;
+}
+
+.reply-date{
+  font-size:11px;
+  color:#64748b;
+}
+
+.empty-text{
+  color:#94a3b8;
+  font-size:14px;
+  text-align:center;
+  padding:20px 0;
+}
+
+/* pulse dot */
+.live-dot{
+  display:inline-block;
+  width:7px; height:7px;
+  background:#22c55e;
+  border-radius:50%;
+  margin-right:6px;
+  vertical-align:middle;
+  animation: pulse 1.5s infinite;
+}
+@keyframes pulse{
+  0%,100%{ opacity:1; transform:scale(1); }
+  50%     { opacity:.5; transform:scale(1.4); }
+}
+</style>
+</head>
+<body>
+
+<div class="contact-wrapper">
+
+  <a href="index.html" class="back-link">← Back to website</a>
+
+  <!-- CONTACT BOX -->
+  <div class="contact-box">
+
+    <!-- FORM -->
+    <div id="formState">
+      <h1>Contact Admin</h1>
+      <p class="sub-text">Send your message and we will reply soon</p>
+
+      <div class="form-group">
+        <label>Name</label>
+        <input type="text" id="cName" placeholder="Enter your name">
+      </div>
+
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="cEmail" placeholder="example@email.com">
+      </div>
+
+      <div class="form-group">
+        <label>Phone</label>
+        <input type="tel" id="cPhone" placeholder="+250...">
+      </div>
+
+      <div class="form-group">
+        <label>Subject</label>
+        <select id="cSubject">
+          <option value="">Select subject</option>
+          <option>Job inquiry</option>
+          <option>Support</option>
+          <option>Payment</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Message</label>
+        <textarea id="cMessage" placeholder="Write your message..."></textarea>
+      </div>
+
+      <button class="send-btn" onclick="sendMessage()">Send Message</button>
+    </div>
+
+    <!-- SUCCESS -->
+    <div class="success-state" id="successState">
+      <div class="success-icon">✓</div>
+      <h2>Message Sent!</h2>
+      <p>Your message has been saved. Check replies below.</p>
+      <button class="back-btn" onclick="showForm()">Send Another</button>
+    </div>
+
+  </div>
+
+  <!-- ADMIN REPLIES -->
+  <div class="reply-container">
+    <h2><span class="live-dot"></span>Admin Replies</h2>
+    <p class="reply-hint">Injiza email yawe urebe ibisubizo byawe</p>
+
+    <div class="email-bar">
+      <input type="email" id="filterEmail" placeholder="email yawe@example.com">
+      <button onclick="loadReplies()">🔍 Reba</button>
+    </div>
+
+    <div id="userReplies">
+      <p class="empty-text">Injiza email yawe hejuru urebe ibisubizo byawe.</p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const STORAGE_KEY   = "adminMessages";
+const REPLY_KEY_PFX = "reply_";
+
+/* ── SEND MESSAGE ── */
+function sendMessage(){
+  const name    = document.getElementById("cName").value.trim();
+  const email   = document.getElementById("cEmail").value.trim();
+  const phone   = document.getElementById("cPhone").value.trim();
+  const subject = document.getElementById("cSubject").value;
+  const message = document.getElementById("cMessage").value.trim();
+
+  if(!name || !email || !subject || !message){
+    alert("Uzuza imyanya yose ibanze!");
+    return;
+  }
+
+  if(!validateEmail(email)){
+    alert("Email siyo nziza!");
+    return;
+  }
+
+  const newMessage = {
+    id      : Date.now(),
+    name, email,
+    phone   : phone || "—",
+    subject, message,
+    date    : new Date().toLocaleString(),
+    read    : false
+  };
+
+  let messages = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+  messages.push(newMessage);
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(messages));
+
+  /* remember email for auto-filter */
+  sessionStorage.setItem("lastEmail", email);
+
+  resetForm();
+  document.getElementById("formState").style.display   = "none";
+  document.getElementById("successState").style.display = "block";
+
+  /* pre-fill filter and load */
+  document.getElementById("filterEmail").value = email;
+  loadReplies();
+}
+
+/* ── SHOW FORM AGAIN ── */
+function showForm(){
+  document.getElementById("successState").style.display = "none";
+  document.getElementById("formState").style.display    = "block";
+}
+
+/* ── RESET FORM ── */
+function resetForm(){
+  ["cName","cEmail","cPhone","cMessage"].forEach(id =>
+    document.getElementById(id).value = "");
+  document.getElementById("cSubject").value = "";
+}
+
+/* ── VALIDATE EMAIL ── */
+function validateEmail(e){
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
+}
+
+/* ── LOAD REPLIES filtered by email ── */
+function loadReplies(){
+  const filterEmail = document.getElementById("filterEmail").value.trim().toLowerCase();
+  const container   = document.getElementById("userReplies");
+
+  if(!filterEmail){
+    container.innerHTML = `<p class="empty-text">Injiza email yawe hejuru.</p>`;
+    return;
+  }
+
+  /* get all messages belonging to this email */
+  const messages = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+  const myMsgs   = messages.filter(m => m.email.toLowerCase() === filterEmail);
+
+  if(myMsgs.length === 0){
+    container.innerHTML = `<p class="empty-text">Nta butumwa bwoherejwe na ${filterEmail}.</p>`;
+    return;
+  }
+
+  /* collect replies for those messages */
+  const replies = myMsgs
+    .map(m => {
+      const r = JSON.parse(localStorage.getItem(REPLY_KEY_PFX + m.id));
+      return r ? {...r, originalMsg: m} : null;
+    })
+    .filter(Boolean);
+
+  if(replies.length === 0){
+    container.innerHTML = `
+      <p class="empty-text">
+        Butumwa bwawe bwakirwa — Admin ntarashubiza. Subira urebe nyuma gato.
+      </p>`;
+    return;
+  }
+
+  container.innerHTML = "";
+
+  replies.forEach(reply => {
+    const card = document.createElement("div");
+    card.className = "reply-card";
+    card.innerHTML = `
+      <h4>${escHtml(reply.subject || "Admin Reply")}</h4>
+      <p>${escHtml(reply.reply)}</p>
+      <div class="reply-date">📅 ${reply.date}</div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+/* ── ESCAPE HTML ── */
+function escHtml(str){
+  if(!str) return "";
+  return str
+    .replace(/&/g,"&amp;")
+    .replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;");
+}
+
+/* ── AUTO REFRESH every 5s if email is set ── */
+setInterval(() => {
+  const fe = document.getElementById("filterEmail").value.trim();
+  if(fe) loadReplies();
+}, 5000);
+
+/* restore last email on load */
+const saved = sessionStorage.getItem("lastEmail");
+if(saved){
+  document.getElementById("filterEmail").value = saved;
+  loadReplies();
+}
+</script>
+</body>
+</html>

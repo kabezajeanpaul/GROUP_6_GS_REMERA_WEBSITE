@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modern Motorcycle Racing Game</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+overflow:hidden;
+background:#111;
+}
+
+/* GAME AREA */
+
+#gameArea{
+width:100vw;
+height:100vh;
+position:relative;
+overflow:hidden;
+}
+
+/* ROADS */
+
+.road{
+position:absolute;
+width:430px;
+height:100%;
+left:50%;
+transform:translateX(-50%);
+border-left:8px solid white;
+border-right:8px solid white;
+overflow:hidden;
+transition:0.5s;
+}
+
+/* ROAD THEMES */
+
+.city{
+background:#2c2c2c;
+}
+
+.desert{
+background:#9b6b30;
+}
+
+.neon{
+background:#111;
+box-shadow:0 0 40px cyan inset;
+}
+
+/* ROAD LINES */
+
+.line{
+position:absolute;
+width:12px;
+height:100px;
+background:white;
+left:50%;
+transform:translateX(-50%);
+border-radius:10px;
+}
+
+/* PLAYER BIKE */
+
+#bike{
+position:absolute;
+width:85px;
+height:150px;
+bottom:30px;
+left:50%;
+transform:translateX(-50%);
+background:linear-gradient(red,orange);
+border-radius:25px;
+box-shadow:0 0 20px rgba(255,0,0,0.8);
+transition:0.1s;
+}
+
+/* WHEELS */
+
+#wheel1,
+#wheel2{
+position:absolute;
+width:36px;
+height:36px;
+background:black;
+border:5px solid gray;
+border-radius:50%;
+left:24px;
+}
+
+#wheel1{
+top:-18px;
+}
+
+#wheel2{
+bottom:-18px;
+}
+
+/* ENEMY */
+
+.enemy{
+position:absolute;
+width:85px;
+height:150px;
+background:linear-gradient(cyan,blue);
+border-radius:25px;
+box-shadow:0 0 20px rgba(0,255,255,0.8);
+}
+
+/* HUD */
+
+#score,
+#speedText,
+#levelText{
+position:absolute;
+left:20px;
+font-weight:bold;
+z-index:100;
+color:white;
+}
+
+#score{
+top:20px;
+font-size:30px;
+}
+
+#speedText{
+top:60px;
+font-size:22px;
+color:yellow;
+}
+
+#levelText{
+top:95px;
+font-size:22px;
+color:lime;
+}
+
+/* START SCREEN */
+
+#startScreen{
+position:absolute;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.93);
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+z-index:300;
+color:white;
+text-align:center;
+}
+
+#startBtn,
+#restartBtn{
+padding:15px 40px;
+font-size:24px;
+background:#ff5722;
+border:none;
+color:white;
+border-radius:10px;
+cursor:pointer;
+margin-top:20px;
+}
+
+#startBtn:hover,
+#restartBtn:hover{
+transform:scale(1.05);
+background:#ff3300;
+}
+
+select{
+padding:12px;
+font-size:18px;
+border-radius:8px;
+margin-top:15px;
+border:none;
+}
+
+/* GAME OVER */
+
+#gameOver{
+position:absolute;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.92);
+display:none;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+z-index:400;
+color:white;
+}
+
+/* MOBILE */
+
+@media(max-width:600px){
+
+.road{
+width:300px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="gameArea">
+
+<!-- ROAD -->
+
+<div class="road city" id="road"></div>
+
+<!-- HUD -->
+
+<div id="score">
+Score: 0
+</div>
+
+<div id="speedText">
+Speed: 6
+</div>
+
+<div id="levelText">
+Level: 1
+</div>
+
+<!-- BIKE -->
+
+<div id="bike">
+
+<div id="wheel1"></div>
+<div id="wheel2"></div>
+
+</div>
+
+<!-- START SCREEN -->
+
+<div id="startScreen">
+
+<h1 style="font-size:65px;">
+🏍 MODERN RACER
+</h1>
+
+<p style="margin-top:10px;font-size:22px;">
+Choose Your Road Theme
+</p>
+
+<select id="roadChooser">
+
+<option value="city">City Road</option>
+<option value="desert">Desert Road</option>
+<option value="neon">Neon Road</option>
+
+</select>
+
+<p style="margin-top:15px;font-size:20px;">
+⬅️➡️ Move <br>
+⬆️ Speed Up <br>
+⬇️ Slow Down
+</p>
+
+<button id="startBtn">
+START GAME
+</button>
+
+</div>
+
+<!-- GAME OVER -->
+
+<div id="gameOver">
+
+<h1 style="font-size:70px;color:red;">
+💥 GAME OVER
+</h1>
+
+<h2 id="finalScore">
+Score: 0
+</h2>
+
+<button id="restartBtn">
+🔄 Restart
+</button>
+
+</div>
+
+</div>
+
+<!-- SOUND -->
+
+<audio id="engineSound" loop>
+<source src="https://www.soundjay.com/transportation/motorcycle-01.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="crashSound">
+<source src="https://www.soundjay.com/mechanical/car-crash-01.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+/* ELEMENTS */
+
+const gameArea =
+document.getElementById("gameArea");
+
+const bike =
+document.getElementById("bike");
+
+const scoreText =
+document.getElementById("score");
+
+const speedText =
+document.getElementById("speedText");
+
+const levelText =
+document.getElementById("levelText");
+
+const road =
+document.getElementById("road");
+
+const startBtn =
+document.getElementById("startBtn");
+
+const restartBtn =
+document.getElementById("restartBtn");
+
+const gameOver =
+document.getElementById("gameOver");
+
+const finalScore =
+document.getElementById("finalScore");
+
+const startScreen =
+document.getElementById("startScreen");
+
+const roadChooser =
+document.getElementById("roadChooser");
+
+const engineSound =
+document.getElementById("engineSound");
+
+const crashSound =
+document.getElementById("crashSound");
+
+/* VARIABLES */
+
+let bikeX =
+window.innerWidth / 2 - 40;
+
+let score = 0;
+
+let speed = 6;
+
+let level = 1;
+
+let gameRunning = false;
+
+let enemies = [];
+
+let lines = [];
+
+/* CREATE ROAD LINES */
+
+for(let i=0;i<8;i++){
+
+let line =
+document.createElement("div");
+
+line.classList.add("line");
+
+line.style.top =
+(i * 150) + "px";
+
+road.appendChild(line);
+
+lines.push(line);
+
+}
+
+/* MOVE LINES */
+
+function moveLines(){
+
+lines.forEach(line=>{
+
+let top =
+parseInt(line.style.top);
+
+top += speed;
+
+if(top > window.innerHeight){
+
+top = -100;
+
+}
+
+line.style.top =
+top + "px";
+
+});
+
+}
+
+/* CREATE ENEMY */
+
+function createEnemy(){
+
+let enemy =
+document.createElement("div");
+
+enemy.classList.add("enemy");
+
+enemy.style.left =
+(window.innerWidth/2 - 180 + Math.random()*300) + "px";
+
+enemy.style.top = "-180px";
+
+gameArea.appendChild(enemy);
+
+enemies.push(enemy);
+
+}
+
+/* MOVE ENEMIES */
+
+function moveEnemies(){
+
+enemies.forEach((enemy,index)=>{
+
+let top =
+parseInt(enemy.style.top);
+
+top += speed + 3;
+
+enemy.style.top =
+top + "px";
+
+/* REMOVE */
+
+if(top > window.innerHeight){
+
+enemy.remove();
+
+enemies.splice(index,1);
+
+score++;
+
+if(score % 10 === 0){
+
+level++;
+
+speed++;
+
+}
+
+scoreText.innerHTML =
+"Score: " + score;
+
+speedText.innerHTML =
+"Speed: " + speed;
+
+levelText.innerHTML =
+"Level: " + level;
+
+}
+
+/* COLLISION */
+
+let enemyRect =
+enemy.getBoundingClientRect();
+
+let bikeRect =
+bike.getBoundingClientRect();
+
+if(
+
+bikeRect.left < enemyRect.left + enemyRect.width &&
+bikeRect.left + bikeRect.width > enemyRect.left &&
+bikeRect.top < enemyRect.top + enemyRect.height &&
+bikeRect.height + bikeRect.top > enemyRect.top
+
+){
+
+gameRunning = false;
+
+engineSound.pause();
+
+crashSound.play();
+
+gameOver.style.display = "flex";
+
+finalScore.innerHTML =
+"Final Score: " + score;
+
+}
+
+});
+
+}
+
+/* CONTROLS */
+
+window.addEventListener("keydown",(e)=>{
+
+if(!gameRunning) return;
+
+if(e.key === "ArrowLeft"){
+
+bikeX -= 30;
+
+}
+
+if(e.key === "ArrowRight"){
+
+bikeX += 30;
+
+}
+
+if(e.key === "ArrowUp"){
+
+speed += 1;
+
+}
+
+if(e.key === "ArrowDown"){
+
+if(speed > 4){
+speed -= 1;
+}
+
+}
+
+/* LIMIT */
+
+if(bikeX < window.innerWidth/2 - 190){
+
+bikeX =
+window.innerWidth/2 - 190;
+
+}
+
+if(bikeX > window.innerWidth/2 + 110){
+
+bikeX =
+window.innerWidth/2 + 110;
+
+}
+
+bike.style.left =
+bikeX + "px";
+
+});
+
+/* LOOP */
+
+function gameLoop(){
+
+if(!gameRunning) return;
+
+moveLines();
+
+moveEnemies();
+
+requestAnimationFrame(gameLoop);
+
+}
+
+/* ENEMY INTERVAL */
+
+setInterval(()=>{
+
+if(gameRunning){
+
+createEnemy();
+
+}
+
+},1500);
+
+/* START */
+
+startBtn.addEventListener("click",()=>{
+
+road.className =
+"road " + roadChooser.value;
+
+startScreen.style.display =
+"none";
+
+gameRunning = true;
+
+engineSound.play();
+
+gameLoop();
+
+});
+
+/* RESTART */
+
+restartBtn.addEventListener("click",()=>{
+
+location.reload();
+
+});
+
+</script>
+
+</body>
+</html>

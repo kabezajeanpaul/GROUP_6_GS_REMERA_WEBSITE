@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GS Remera TSS</title>
+  <style>
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f5f7fa;
+      color: #333;
+    }
+
+    header {
+      background: linear-gradient(13deg, #004080, #0073e6);
+      color: white;
+      padding: 0% 0px;
+      text-align: center;
+      animation: fadeIn 1s ease-in;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      background: #ffffff;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+    }
+
+    nav a {
+      padding: 15px 20px;
+      text-decoration: none;
+      color: #333;
+      font-weight: bold;
+    }
+
+    nav a:hover { color: #0073e6; }
+
+    .container {
+      max-width: 1100px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      margin: 20px 0;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      animation: fadeUp 1s ease;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .department {
+      background: #e6f0ff;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+      transition: transform 0.3s;
+    }
+
+    .department:hover { transform: translateY(-5px); }
+
+    .gallery img {
+      width: 100%;
+      border-radius: 10px;
+    }
+    .card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+    .login-box {
+      max-width: 400px;
+      margin: auto;
+      text-align: center;
+    }
+
+    input {
+      width: 90%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      padding: 10px 20px;
+      background: #0073e6;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    button:hover { background: #005bb5; }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: #004080;
+      color: white;
+      margin-top: 30px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .slider {
+    width: 400px;
+    height: 250px;
+    position: relative;
+    margin: auto;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+.slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+}
+
+.slide.active {
+    opacity: 1;
+}
+nav a.active::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:0px;
+    width:100%;
+    height:3px;
+    background:#0073e6;
+    border-radius:2px;
+}
+   nav a {
+    padding: 15px 20px;
+    text-decoration: none;
+    color: #333;
+    font-weight: bold;
+    position: relative;
+    display: inline-block; 
+}
+.footer {
+    background: #00264d;
+    color: white;
+    padding: 40px 20px;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.footer-box h3 {
+    margin-bottom: 10px;
+}
+
+.footer-box a {
+    color: #ccc;
+    text-decoration: none;
+}
+
+.footer-box a:hover {
+    color: #fff;
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 20px;
+    border-top: 1px solid #444;
+    padding-top: 10px;
+    font-size: 14px;
+}
+/* ================= DARK MODE ================= */
+
+body.dark{
+background:#0f172a;
+color:#e2e8f0;
+}
+
+body.dark .box,
+body.dark .card,
+body.dark .topbar,
+body.dark .form-box,
+body.dark table,
+body.dark .chart-box,
+body.dark .box-item{
+background:#1e293b;
+color:#e2e8f0;
+box-shadow:0 0 10px rgba(0,0,0,0.4);
+}
+
+body.dark input,
+body.dark select{
+background:#0b1220;
+color:white;
+border:1px solid #334155;
+}
+
+body.dark nav{
+background:#0b1220;
+}
+
+body.dark th{
+background:#334155;
+}
+
+body.dark button{
+background:#3b82f6;
+}
+
+body.dark button:hover{
+background:#2563eb;
+}
+  </style>
+</head>
+<body>
+<header>
+  <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 20px;">
+    
+   
+
+    <a href="index.html"><img src="LOG0.png" width="90" height="70" alt="Logo"></a>
+
+    <div style="font-size: 28px; font-weight: bold; text-align: center;">
+      GS REMERA / TSS
+    </div>
+
+    <img src="motto.png" width="90" height="70">
+
+  </div>
+
+  
+  <p style="font-size: 14px; margin: 5px 0;">
+    Empowering Students with Knowledge and Skills
+  </p>
+</header>
+
+   <nav>
+        <a href="index.html">Home</a>
+<a href="Departments.html">Departments</a>
+<a href="stakeholders.html">Stakeholder</a>
+<a href="account.html">Acounting</a>
+<a href="login.html">Marks Portal</a>
+<a href="contact.html">Contact</a>
+<a href="events.html" class="active">Events&Publication</a>
+<button style="text-align: right;" onclick="toggleDarkMode()" style="width:150px;">
+🌙 Dark Mode
+</button>
+    </nav>
+    <div class="card">
+      <nav>
+        <a href="calendar.html">school calendar</a>
+<a href="news.html">news</a>
+<a href="document.html">document</a>
+
+        </nav>
+        </div>
+
+<div class="container">
+
+    <h2 class="title" style="text-align: center; color: #0073e6;">Latest Events</h2>
+
+    <div class="grid">
+
+        
+        <div class="card">
+            <img src="CLASS.jpeg" width="270px"; height="180px";>
+            <div class="card-content">
+                <h3>School Open Day</h3>
+                <p>Students showcased their skills and projects.</p>
+                <a href="readope.html" class="btn">Read More</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="u.jpg"  width="270px"; height="180px">
+            <div class="card-content">
+                <h3>Sports Competition</h3>
+                <p>Annual inter-school sports activities.</p>
+                <a href="readspo.html" class="btn">Read More</a>
+            </div>
+        </div>
+
+     
+        <div class="card">
+            <img src="p.jpg"  width="270px"; height="180px">
+            <div class="card-content">
+                <h3>Graduation Ceremony</h3>
+                <p>Celebrating success of our finalists.</p>
+                <a href="readgra.html" class="btn">Read More</a>
+            </div>
+        </div>
+
+    </div>
+
+    <h2 class="title" style="text-align: center; color: #0073e6;">Publications</h2>
+
+    <div class="grid">
+
+        
+        <div class="card">
+            <img src="mag.jpg" alt="magazine">
+            
+            <div class="card-content">
+                <h3>School Magazine 2026</h3>
+                <p>Download our latest school magazine.</p>
+                <a href="#" class="btn">Download</a>
+            </div>
+        </div>
+
+        
+        <div class="card">
+            <img src="rrr.png" alt="Academic report" style="width: 370PX; height: 320PX;">
+            <div class="card-content">
+                <h3>Academic Report</h3>
+                <p>Annual academic performance report.</p>
+                <a href="#" class="btn">Download</a>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+<script>
+
+
+
+
+
+  function toggleDarkMode(){
+document.body.classList.toggle("dark");
+
+if(document.body.classList.contains("dark")){
+localStorage.setItem("theme","dark");
+}else{
+localStorage.setItem("theme","light");
+}
+}
+
+/* AUTO LOAD THEME */
+window.onload = function(){
+
+let theme = localStorage.getItem("theme");
+
+if(theme === "dark"){
+document.body.classList.add("dark");
+}
+}
+</script>
+<footer class="footer">
+  <div class="footer-container">
+
+   
+    <div class="footer-box">
+      <h3>GS Remera TSS</h3>
+      <p>Empowering students with knowledge, skills, and values for a better future.</p>
+    </div>
+
+   
+    <div class="footer-box">
+      <h3>Quick Links</h3>
+      <a href="index.html">Home</a><br>
+      <a href="Departments.html">Departments</a><br>
+      <a href="stakeholder.html">Stakeholder</a><br>
+      <a href="login.html">Marks Portal</a>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="footer-box">
+      <h3>Contact Us</h3>
+      <p>📍 Rulindo District, Rwanda</p>
+      <p>📞 +250 7XX XXX XXX</p>
+      <p>📧 gsremera@email.com</p>
+    </div>
+
+    <!-- SOCIAL -->
+    <div class="footer-box">
+      <h3>Follow Us</h3>
+     <div class="footer-box">
+  <h3>Follow Us</h3>
+
+  <div style="display:flex; align-items:center; gap:20px;">
+
+  <a href="https://facebook.com">
+    <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" width="40">
+  </a>
+
+  <a href="https://twitter.com">
+    <img src="https://cdn-icons-png.flaticon.com/512/733/733579.png" width="40">
+  </a>
+
+  <a href="https://youtube.com">
+    <img src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png" width="40">
+  </a>
+
+  <a href="GAME.HTML" style="display:flex; align-items:center; gap:8px; text-decoration:none; color:black;">
+    <img src="caricon.png" width="40" alt="Game Icon">
+
+  </a>
+
+</div>
+    </div>
+
+  </div>
+<p style="text-align: center;"><a  STyLE="text-decoration: none;" href="admin staff.HTML">ADMIN STAFF</a></p>
+  <div class="footer-bottom">
+    <p>&copy; 2026 GS Remera TSS | All Rights Reserved</p>
+  </div>
+</footer>
+
+
+</body>
+</html>

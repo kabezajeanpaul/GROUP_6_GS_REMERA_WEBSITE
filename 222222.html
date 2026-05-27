@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>Modern Admin Dashboard</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#0f172a;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* LOGIN */
+
+.login-page{
+    width:100%;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:
+    linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),
+    url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1470&auto=format&fit=crop');
+    background-size:cover;
+    background-position:center;
+}
+
+.login-box{
+    width:380px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(15px);
+    border:1px solid rgba(255,255,255,0.1);
+    border-radius:20px;
+    padding:35px;
+}
+
+.login-box h1{
+    text-align:center;
+    margin-bottom:10px;
+}
+
+.login-box p{
+    text-align:center;
+    color:#cbd5e1;
+    margin-bottom:25px;
+}
+
+.input-box{
+    margin-bottom:20px;
+}
+
+.input-box input{
+    width:100%;
+    padding:14px;
+    border:none;
+    outline:none;
+    border-radius:12px;
+    background:rgba(255,255,255,0.1);
+    color:white;
+}
+
+.input-box input::placeholder{
+    color:#cbd5e1;
+}
+
+.login-btn{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    background:linear-gradient(45deg,#3b82f6,#06b6d4);
+    color:white;
+    cursor:pointer;
+}
+
+/* DASHBOARD */
+
+.dashboard{
+    display:none;
+}
+
+.sidebar{
+    width:260px;
+    height:100vh;
+    position:fixed;
+    background:#111827;
+    padding:20px;
+}
+
+.logo{
+    font-size:25px;
+    font-weight:700;
+    margin-bottom:40px;
+    color:#38bdf8;
+}
+
+.menu a{
+    display:block;
+    color:#cbd5e1;
+    text-decoration:none;
+    padding:14px;
+    margin-bottom:12px;
+    border-radius:12px;
+}
+
+.menu a:hover{
+    background:#1e293b;
+}
+
+.main{
+    margin-left:260px;
+    padding:25px;
+}
+
+.topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:25px;
+}
+
+.logout-btn{
+    background:red;
+    border:none;
+    padding:12px 18px;
+    border-radius:10px;
+    color:white;
+    cursor:pointer;
+}
+
+/* CARDS */
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+    margin-bottom:30px;
+}
+
+.card{
+    background:#1e293b;
+    padding:25px;
+    border-radius:20px;
+}
+
+.card h3{
+    color:#94a3b8;
+    margin-bottom:10px;
+}
+
+.card p{
+    font-size:35px;
+    font-weight:700;
+}
+
+/* TABLE */
+
+.table-box{
+    background:#1e293b;
+    padding:20px;
+    border-radius:20px;
+    overflow:auto;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+table th{
+    background:#0f172a;
+    padding:15px;
+    text-align:left;
+}
+
+table td{
+    padding:14px;
+    border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+.online{
+    color:#22c55e;
+    font-weight:600;
+}
+
+.mobile{
+    color:#38bdf8;
+}
+
+.pc{
+    color:#facc15;
+}
+
+/* DELETE BUTTON */
+
+.deleteBtn{
+   background:red;
+   color:white;
+   border:none;
+   padding:8px 15px;
+   border-radius:5px;
+   cursor:pointer;
+   font-weight:bold;
+}
+
+.deleteBtn:hover{
+   background:darkred;
+}
+
+/* CHART */
+
+.chart-box{
+    background:#1e293b;
+    margin-top:25px;
+    padding:20px;
+    border-radius:20px;
+}
+
+@media(max-width:900px){
+
+.sidebar{
+    width:100%;
+    height:auto;
+    position:relative;
+}
+
+.main{
+    margin-left:0;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<!-- LOGIN PAGE -->
+
+<div class="login-page" id="loginPage">
+
+<div class="login-box">
+
+<h1>Admin Panel</h1>
+<p>Secure Monitoring Dashboard</p>
+
+<div class="input-box">
+<input type="text" id="username" placeholder="Username">
+</div>
+
+<div class="input-box">
+<input type="password" id="password" placeholder="Password">
+</div>
+
+<button class="login-btn" onclick="login()">
+LOGIN
+</button>
+
+</div>
+</div>
+
+<!-- DASHBOARD -->
+
+<div class="dashboard" id="dashboard">
+
+<div class="sidebar">
+
+<div class="logo">
+ADMIN
+</div>
+
+<div class="menu">
+<a href="#">Dashboard</a>
+<a href="#">History</a>
+</div>
+
+</div>
+
+<div class="main">
+
+<div class="topbar">
+
+<h2>Modern Admin Dashboard</h2>
+
+<button class="logout-btn" onclick="logout()">
+Logout
+</button>
+
+</div>
+
+<!-- CARDS -->
+
+<div class="cards">
+
+<div class="card">
+<h3>Total Visitors</h3>
+<p id="totalVisitors">0</p>
+</div>
+
+<div class="card">
+<h3>Online Users</h3>
+<p id="onlineUsers">0</p>
+</div>
+
+<div class="card">
+<h3>Mobile Users</h3>
+<p id="mobileUsers">0</p>
+</div>
+
+<div class="card">
+<h3>Project Views</h3>
+<p id="views">0</p>
+</div>
+
+</div>
+
+<!-- TABLE -->
+
+<div class="table-box">
+
+<h3 style="margin-bottom:20px;">
+Visitor History
+</h3>
+
+<table>
+
+<thead>
+<tr>
+<th>ID</th>
+<th>Device</th>
+<th>Browser</th>
+<th>Date</th>
+<th>Status</th>
+<th>Delete</th>
+</tr>
+</thead>
+
+<tbody id="historyTable">
+
+</tbody>
+
+</table>
+
+</div>
+
+<!-- CHART -->
+
+<div class="chart-box">
+
+<h3 style="margin-bottom:20px;">
+Visitors Analytics
+</h3>
+
+<canvas id="chart"></canvas>
+
+</div>
+
+</div>
+</div>
+
+<script>
+
+/* STORAGE */
+
+let historyData =
+JSON.parse(localStorage.getItem("historyData")) || [];
+
+/* DETECT BROWSER */
+
+function detectBrowser(){
+
+let ua = navigator.userAgent;
+
+if(ua.includes("Chrome")) return "Chrome";
+
+if(ua.includes("Firefox")) return "Firefox";
+
+if(ua.includes("Safari")) return "Safari";
+
+return "Unknown";
+
+}
+
+/* DETECT DEVICE */
+
+function detectDevice(){
+
+if(/mobile/i.test(navigator.userAgent)){
+
+return "Mobile";
+
+}else{
+
+return "Computer";
+
+}
+
+}
+
+/* SAVE VISITOR */
+
+const visitor = {
+
+id: Date.now(),
+
+device: detectDevice(),
+
+browser: detectBrowser(),
+
+date: new Date().toLocaleString(),
+
+status: "Online"
+
+};
+
+historyData.push(visitor);
+
+localStorage.setItem(
+"historyData",
+JSON.stringify(historyData)
+);
+
+/* LOGIN */
+
+function login(){
+
+let user =
+document.getElementById("username").value;
+
+let pass =
+document.getElementById("password").value;
+
+if(user === "admin" && pass === "1234"){
+
+document.getElementById("loginPage").style.display =
+"none";
+
+document.getElementById("dashboard").style.display =
+"block";
+
+loadDashboard();
+
+}else{
+
+alert("Wrong Login");
+
+}
+
+}
+
+/* LOAD DASHBOARD */
+
+function loadDashboard(){
+
+let table =
+document.getElementById("historyTable");
+
+table.innerHTML = "";
+
+let mobileCount = 0;
+
+historyData.forEach((data,index)=>{
+
+if(data.device === "Mobile"){
+mobileCount++;
+}
+
+table.innerHTML += `
+
+<tr>
+
+<td>${index + 1}</td>
+
+<td class="${
+data.device === 'Mobile'
+? 'mobile'
+: 'pc'
+}">
+${data.device}
+</td>
+
+<td>${data.browser}</td>
+
+<td>${data.date}</td>
+
+<td class="online">
+${data.status}
+</td>
+
+<td>
+
+<button class="deleteBtn"
+onclick="deleteHistory(${data.id})">
+
+Delete
+
+</button>
+
+</td>
+
+</tr>
+
+`;
+
+});
+
+/* UPDATE STATS */
+
+document.getElementById("totalVisitors")
+.innerText = historyData.length;
+
+document.getElementById("onlineUsers")
+.innerText = historyData.length;
+
+document.getElementById("mobileUsers")
+.innerText = mobileCount;
+
+document.getElementById("views")
+.innerText = historyData.length * 5;
+
+/* CHART */
+
+const ctx =
+document.getElementById("chart");
+
+if(window.myChart){
+window.myChart.destroy();
+}
+
+window.myChart = new Chart(ctx, {
+
+type:'line',
+
+data:{
+
+labels:historyData.map((d,i)=>
+"User " + (i + 1)
+),
+
+datasets:[{
+
+label:'Visitors',
+
+data:historyData.map((d,i)=>
+i + 1
+),
+
+borderWidth:3,
+
+tension:0.4
+
+}]
+
+},
+
+options:{
+responsive:true
+}
+
+});
+
+}
+
+/* DELETE USER */
+
+function deleteHistory(id){
+
+let confirmDelete =
+confirm("Urifuza gusiba uyu visitor?");
+
+if(confirmDelete){
+
+historyData =
+historyData.filter(
+user => user.id !== id
+);
+
+localStorage.setItem(
+"historyData",
+JSON.stringify(historyData)
+);
+
+loadDashboard();
+
+}
+
+}
+
+/* LOGOUT */
+
+function logout(){
+
+document.getElementById("loginPage")
+.style.display = "flex";
+
+document.getElementById("dashboard")
+.style.display = "none";
+
+location.reload();
+
+}
+
+</script>
+
+</body>
+</html>

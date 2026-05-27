@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Vue Marks Portal</title>
+
+  <!-- VUE JS -->
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+  <!-- jsPDF -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <style>
+
+    body{
+      font-family: Arial, sans-serif;
+      background:#f2f2f2;
+      margin:0;
+      padding:20px;
+    }
+
+    .container{
+      max-width:1200px;
+      margin:auto;
+      background:white;
+      padding:20px;
+      border-radius:10px;
+      box-shadow:0 0 10px rgba(0,0,0,0.2);
+    }
+
+    h1,h2{
+      text-align:center;
+    }
+
+    select,input{
+      padding:10px;
+      margin:5px;
+      width:160px;
+    }
+
+    button{
+      padding:10px 15px;
+      border:none;
+      border-radius:5px;
+      cursor:pointer;
+      color:white;
+      margin:5px;
+    }
+
+    .save-btn{
+      background:green;
+    }
+
+    .pdf-btn{
+      background:purple;
+    }
+
+    .delete-btn{
+      background:red;
+    }
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+      margin-top:20px;
+    }
+
+    table,th,td{
+      border:1px solid #ccc;
+    }
+
+    th{
+      background:#007bff;
+      color:white;
+      padding:10px;
+    }
+
+    td{
+      padding:10px;
+      text-align:center;
+    }
+
+    .pass{
+      color:green;
+      font-weight:bold;
+    }
+
+    .fail{
+      color:red;
+      font-weight:bold;
+    }
+
+    .summary{
+      margin-top:20px;
+      background:#f9f9f9;
+      padding:15px;
+      border-radius:5px;
+    }
+
+    .error{
+      color:red;
+      font-size:14px;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<div id="app" class="container">
+
+  <h1>School Marks Portal</h1>
+
+  <!-- LOGIN -->
+
+  <div v-if="!loggedIn" style="text-align: center;">
+
+    <h2 style="color: blue;">Login First</h2>
+
+    <input type="text"
+           v-model="loginUsername"
+           placeholder="Username"><br><br>
+    <input type="password"
+           v-model="loginPassword"
+           placeholder="Password"><br><br>
+
+    <button @click="login" style="background-color: blueviolet;">
+      Login
+    </button>
+
+  </div>
+
+  <!-- PORTAL -->
+
+  <div v-if="loggedIn">
+
+    <!-- DEPARTMENT -->
+
+    <select v-model="department">
+
+      <option value="">
+        Select Department
+      </option>
+
+      <option>Nursery</option>
+
+      <option>Primary</option>
+
+      <option>Secondary General</option>
+
+      <option>TSS</option>
+
+    </select>
+
+    <button class="pdf-btn"
+            @click="downloadPDF">
+      Download PDF
+    </button>
+
+    <button class="delete-btn"
+            @click="logout">
+      Logout
+    </button>
+
+    <!-- STUDENT TABLE -->
+
+    <table v-if="department">
+
+      <thead>
+
+        <tr>
+
+          <th>Student</th>
+
+          <th v-for="subject in currentSubjects">
+            {{ subject }}
+          </th>
+
+          <th>Total</th>
+
+          <th>Average</th>
+
+          <th>Grade</th>
+
+          <th>Status</th>
+
+          <th>Delete</th>
+
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+        <tr v-for="(student,index) in students"
+            :key="index">
+
+          <td>{{ student.name }}</td>
+
+          <!-- SUBJECT MARKS -->
+
+          <td v-for="(subject,sIndex) in currentSubjects">
+
+            <input type="number"
+                   min="0"
+                   max="100"
+
+                   v-model.number="student.marks[sIndex]"
+
+                   @input="validateMark(student,sIndex)"
+
+                   style="width:70px">
+
+            <div class="error">
+
+              {{ student.errors[sIndex] }}
+
+            </div>
+
+          </td>
+
+          <!-- TOTAL -->
+
+          <td>
+            {{ calculateTotal(student) }}
+          </td>
+
+          <!-- AVERAGE -->
+
+          <td>
+            {{ calculateAverage(student) }}
+          </td>
+
+          <!-- GRADE -->
+
+          <td>
+            {{ calculateGrade(student) }}
+          </td>
+
+          <!-- PASS / FAIL -->
+
+          <td :class="
+            calculateGrade(student)==='F'
+            ? 'fail'
+            : 'pass'
+          ">
+
+            {{
+              calculateGrade(student)==='F'
+              ? 'FAIL'
+              : 'PASS'
+            }}
+
+          </td>
+
+          <!-- DELETE -->
+
+          <td>
+
+            <button class="delete-btn"
+                    @click="deleteStudent(index)">
+              Delete
+            </button>
+
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+    <!-- SUMMARY -->
+
+    <div class="summary" v-if="department">
+
+      <h3>Class Summary</h3>
+
+      <p>
+        Department:
+        <b>{{ department }}</b>
+      </p>
+
+      <p>
+        Class Average:
+        <b>{{ classAverage }}</b>
+      </p>
+
+      <p>
+        Total Students:
+        <b>{{ students.length }}</b>
+      </p>
+
+      <p>
+        Pass:
+        <b>{{ passCount }}</b>
+      </p>
+
+      <p>
+        Fail:
+        <b>{{ failCount }}</b>
+      </p>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+const { createApp } = Vue;
+
+createApp({
+
+  data(){
+
+    return{
+
+      // LOGIN
+
+      loginUsername:"",
+      loginPassword:"",
+      loggedIn:false,
+
+      // DEPARTMENT
+
+      department:"",
+
+      // SUBJECTS
+
+      subjects:{
+
+        Nursery:[
+          "Literacy",
+          "Numeracy",
+          "Sports"
+        ],
+
+        Primary:[
+          "English",
+          "Mathematics",
+          "Science"
+        ],
+
+        "Secondary General":[
+          "Mathematics",
+          "Physics",
+          "Biology"
+        ],
+
+        TSS:[
+          "Computer Science",
+          "Entrepreneurship",
+          "Mathematics"
+        ]
+      },
+
+      // MOCK STUDENTS
+
+      defaultStudents:[
+        "Alice",
+        "Bob",
+        "John",
+        "Grace",
+        "David"
+      ],
+
+      students:[]
+    }
+  },
+
+  computed:{
+
+    currentSubjects(){
+
+      return this.subjects[this.department] || [];
+    },
+
+    classAverage(){
+
+      if(this.students.length===0){
+        return 0;
+      }
+
+      let total = 0;
+
+      this.students.forEach(student=>{
+
+        total += parseFloat(
+          this.calculateAverage(student)
+        );
+      });
+
+      return (
+        total / this.students.length
+      ).toFixed(1);
+    },
+
+    passCount(){
+
+      return this.students.filter(student=>
+
+        this.calculateGrade(student)!=="F"
+
+      ).length;
+    },
+
+    failCount(){
+
+      return this.students.filter(student=>
+
+        this.calculateGrade(student)==="F"
+
+      ).length;
+    }
+  },
+
+  watch:{
+
+    department(){
+
+      this.loadDepartmentData();
+    }
+  },
+
+  methods:{
+
+    // LOGIN
+
+    login(){
+
+      if(
+        this.loginUsername==="admin" &&
+        this.loginPassword==="1234"
+      ){
+
+        this.loggedIn = true;
+
+        localStorage.setItem(
+          "loggedIn",
+          "true"
+        );
+      }
+
+      else{
+
+        alert("Wrong Username or Password");
+      }
+    },
+
+    logout(){
+
+      localStorage.removeItem("loggedIn");
+
+      location.reload();
+    },
+
+    // LOAD DATA
+
+    loadDepartmentData(){
+
+      let saved =
+        localStorage.getItem(
+          this.department
+        );
+
+      if(saved){
+
+        this.students =
+          JSON.parse(saved);
+      }
+
+      else{
+
+        this.students =
+          this.defaultStudents.map(name=>({
+
+            name:name,
+
+            marks:[0,0,0],
+
+            errors:["","",""]
+
+          }));
+      }
+    },
+
+    // VALIDATION
+
+    validateMark(student,index){
+
+      let value =
+        student.marks[index];
+
+      if(value < 0 || value > 100){
+
+        student.errors[index] =
+          "0 - 100 only";
+      }
+
+      else{
+
+        student.errors[index] = "";
+      }
+
+      this.saveData();
+    },
+
+    // TOTAL
+
+    calculateTotal(student){
+
+      return student.marks.reduce(
+
+        (a,b)=> Number(a)+Number(b),
+
+        0
+      );
+    },
+
+    // AVERAGE
+
+    calculateAverage(student){
+
+      return (
+
+        this.calculateTotal(student) / 3
+
+      ).toFixed(1);
+    },
+
+    // GRADE
+
+    calculateGrade(student){
+
+      let avg =
+        this.calculateAverage(student);
+
+      if(avg >= 80){
+        return "A";
+      }
+
+      else if(avg >= 70){
+        return "B";
+      }
+
+      else if(avg >= 60){
+        return "C";
+      }
+
+      else if(avg >= 50){
+        return "D";
+      }
+
+      else{
+        return "F";
+      }
+    },
+
+    // SAVE
+
+    saveData(){
+
+      localStorage.setItem(
+
+        this.department,
+
+        JSON.stringify(this.students)
+      );
+    },
+
+    // DELETE
+
+    deleteStudent(index){
+
+      if(confirm("Delete Student?")){
+
+        this.students.splice(index,1);
+
+        this.saveData();
+      }
+    },
+
+    // PDF
+
+    async downloadPDF(){
+
+      const { jsPDF } = window.jspdf;
+
+      const doc = new jsPDF();
+
+      doc.setFontSize(18);
+
+      doc.text(
+        this.department + " Report",
+        20,
+        20
+      );
+
+      let y = 40;
+
+      this.students.forEach((student,index)=>{
+
+        doc.text(
+
+`${index+1}. ${student.name}
+${this.currentSubjects[0]}: ${student.marks[0]}
+${this.currentSubjects[1]}: ${student.marks[1]}
+${this.currentSubjects[2]}: ${student.marks[2]}
+Total: ${this.calculateTotal(student)}
+Average: ${this.calculateAverage(student)}
+Grade: ${this.calculateGrade(student)}`,
+
+20,
+y
+        );
+
+        y += 45;
+      });
+
+      doc.save(
+        this.department + "_Report.pdf"
+      );
+    }
+  },
+
+  mounted(){
+
+    if(
+      localStorage.getItem("loggedIn")
+      === "true"
+    ){
+
+      this.loggedIn = true;
+    }
+  }
+
+}).mount("#app");
+
+</script>
+
+</body>
+</html>

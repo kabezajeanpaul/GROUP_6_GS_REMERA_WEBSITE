@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modern Contact System</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  min-height:100vh;
+  background:#0f172a;
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  padding:40px 20px;
+  color:white;
+  overflow-x:hidden;
+}
+
+/* BACKGROUND */
+
+body::before{
+  content:'';
+  position:fixed;
+  width:500px;
+  height:500px;
+  background:radial-gradient(circle,rgba(59,130,246,.15),transparent 70%);
+  top:-100px;
+  left:-100px;
+}
+
+body::after{
+  content:'';
+  position:fixed;
+  width:400px;
+  height:400px;
+  background:radial-gradient(circle,rgba(6,182,212,.15),transparent 70%);
+  bottom:-100px;
+  right:-100px;
+}
+
+.wrapper{
+  width:100%;
+  max-width:700px;
+  position:relative;
+  z-index:1;
+}
+
+/* CARD */
+
+.card{
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.08);
+  backdrop-filter:blur(20px);
+  border-radius:30px;
+  padding:35px;
+  box-shadow:0 15px 40px rgba(0,0,0,.3);
+}
+
+/* TITLE */
+
+.title{
+  text-align:center;
+  margin-bottom:30px;
+}
+
+.title h1{
+  font-size:32px;
+  margin-bottom:10px;
+}
+
+.title p{
+  color:#94a3b8;
+  font-size:14px;
+}
+
+/* INPUTS */
+
+.form-group{
+  margin-bottom:20px;
+}
+
+label{
+  display:block;
+  margin-bottom:8px;
+  color:#cbd5e1;
+  font-size:13px;
+  font-weight:600;
+}
+
+input,
+textarea{
+  width:100%;
+  border:none;
+  outline:none;
+  border-radius:16px;
+  padding:15px;
+  font-size:14px;
+  background:white;
+  color:#111827;
+}
+
+textarea{
+  resize:none;
+  min-height:140px;
+}
+
+/* BUTTON */
+
+button{
+  width:100%;
+  border:none;
+  padding:15px;
+  border-radius:16px;
+  background:linear-gradient(45deg,#3b82f6,#06b6d4);
+  color:white;
+  font-size:15px;
+  font-weight:600;
+  cursor:pointer;
+  transition:.3s;
+}
+
+button:hover{
+  transform:translateY(-2px);
+  box-shadow:0 10px 25px rgba(59,130,246,.35);
+}
+
+/* SUCCESS */
+
+.success{
+  display:none;
+  margin-top:20px;
+  padding:16px;
+  border-radius:16px;
+  background:rgba(34,197,94,.15);
+  color:#4ade80;
+  text-align:center;
+}
+
+/* REPLIES */
+
+.reply-section{
+  margin-top:35px;
+}
+
+.reply-title{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:20px;
+}
+
+.dot{
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:#22c55e;
+  animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+  0%,100%{
+    opacity:1;
+    transform:scale(1);
+  }
+  50%{
+    opacity:.5;
+    transform:scale(1.5);
+  }
+}
+
+.reply-card{
+  background:rgba(255,255,255,.05);
+  border-left:4px solid #22c55e;
+  border-radius:20px;
+  padding:20px;
+  margin-bottom:18px;
+  animation:fade .4s ease;
+}
+
+@keyframes fade{
+  from{
+    opacity:0;
+    transform:translateY(10px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+.reply-card h3{
+  color:#38bdf8;
+  margin-bottom:10px;
+}
+
+.reply-card p{
+  line-height:1.7;
+  color:#e2e8f0;
+}
+
+.reply-date{
+  margin-top:12px;
+  font-size:12px;
+  color:#94a3b8;
+}
+
+.empty{
+  text-align:center;
+  color:#94a3b8;
+  padding:25px;
+}
+
+@media(max-width:768px){
+
+  .card{
+    padding:25px;
+  }
+
+  .title h1{
+    font-size:26px;
+  }
+
+}
+
+</style>
+</head>
+<body>
+
+<div class="wrapper">
+
+  <div class="card">
+
+    <div class="title">
+      <a href="index.html" class="back-link">← Back to website</a>
+      <h1>Contact </h1>
+      <p>Send message and receive admin replies</p>
+    </div>
+
+    <!-- NAME -->
+
+    <div class="form-group">
+      <label>Full Name</label>
+
+      <input
+        type="text"
+        id="name"
+        placeholder="Enter your name"
+      >
+    </div>
+
+    <!-- EMAIL -->
+
+    <div class="form-group">
+      <label>Email</label>
+
+      <input
+        type="email"
+        id="email"
+        placeholder="example@gmail.com"
+      >
+    </div>
+
+    <!-- PHONE -->
+
+    <div class="form-group">
+      <label>Phone Number</label>
+
+      <input
+        type="tel"
+        id="phone"
+        placeholder="+250..."
+      >
+    </div>
+
+    <!-- MESSAGE -->
+
+    <div class="form-group">
+      <label>Message</label>
+
+      <textarea
+        id="message"
+        placeholder="Write your message..."
+      ></textarea>
+    </div>
+
+    <!-- BUTTON -->
+
+    <button onclick="sendMessage()">
+      Send Message
+    </button>
+
+    <!-- SUCCESS -->
+
+    <div class="success" id="success">
+      ✅ Message sent successfully
+    </div>
+
+    <!-- REPLIES -->
+
+    <div class="reply-section">
+
+      <div class="reply-title">
+        <div class="dot"></div>
+        <h2>Admin Replies</h2>
+      </div>
+
+      <div id="replies">
+
+        <div class="empty">
+          Waiting for admin reply...
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+
+const STORAGE_KEY = "adminMessages";
+
+/* SEND MESSAGE */
+
+function sendMessage(){
+
+  const name =
+    document.getElementById("name").value.trim();
+
+  const email =
+    document.getElementById("email").value.trim();
+
+  const phone =
+    document.getElementById("phone").value.trim();
+
+  const message =
+    document.getElementById("message").value.trim();
+
+  if(!name || !email || !phone || !message){
+
+    alert("Fill all fields");
+
+    return;
+  }
+
+  const data = {
+
+    id      : Date.now(),
+
+    name    : name,
+
+    email   : email,
+
+    phone   : phone,
+
+    message : message,
+
+    date    :
+      new Date().toLocaleString()
+
+  };
+
+  let messages =
+    JSON.parse(
+      localStorage.getItem(STORAGE_KEY)
+    ) || [];
+
+  messages.push(data);
+
+  localStorage.setItem(
+    STORAGE_KEY,
+    JSON.stringify(messages)
+  );
+
+  /* SAVE CURRENT USER EMAIL */
+
+  localStorage.setItem(
+    "currentEmail",
+    email
+  );
+
+  /* SUCCESS */
+
+  document.getElementById("success")
+    .style.display = "block";
+
+  /* RESET */
+
+  document.getElementById("name").value = "";
+  document.getElementById("email").value = "";
+  document.getElementById("phone").value = "";
+  document.getElementById("message").value = "";
+
+  loadReplies();
+
+  setTimeout(()=>{
+
+    document.getElementById("success")
+      .style.display = "none";
+
+  },3000);
+
+}
+
+/* LOAD REPLIES */
+
+function loadReplies(){
+
+  const email =
+    localStorage.getItem(
+      "currentEmail"
+    );
+
+  const container =
+    document.getElementById("replies");
+
+  if(!email){
+
+    container.innerHTML = `
+      <div class="empty">
+        No replies yet
+      </div>
+    `;
+
+    return;
+  }
+
+  let messages =
+    JSON.parse(
+      localStorage.getItem(STORAGE_KEY)
+    ) || [];
+
+  const myMessages =
+    messages.filter(
+      m => m.email === email
+    );
+
+  let output = "";
+
+  myMessages.forEach(msg=>{
+
+    const reply =
+      JSON.parse(
+        localStorage.getItem(
+          "reply_" + msg.id
+        )
+      );
+
+    if(reply){
+
+      output += `
+
+        <div class="reply-card">
+
+          <h3>
+            Reply From Admin
+          </h3>
+
+          <p>
+            ${reply.reply}
+          </p>
+
+          <div class="reply-date">
+            📅 ${reply.date}
+          </div>
+
+        </div>
+
+      `;
+
+    }
+
+  });
+
+  if(output === ""){
+
+    output = `
+      <div class="empty">
+        Waiting for admin reply...
+      </div>
+    `;
+  }
+
+  container.innerHTML = output;
+
+}
+
+/* AUTO REFRESH */
+
+setInterval(loadReplies,2000);
+
+/* FIRST LOAD */
+
+loadReplies();
+
+</script>
+
+</body>
+</html>

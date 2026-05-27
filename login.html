@@ -1,0 +1,1478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>School System - GS REMERA / TSS</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap');
+
+  :root {
+    --primary: #1a56db;
+    --primary-dark: #1e429f;
+    --primary-light: #ebf5ff;
+    --accent: #0e9f6e;
+    --accent-light: #def7ec;
+    --danger: #e02424;
+    --danger-light: #fde8e8;
+    --warn: #c27803;
+    --warn-light: #fdf6b2;
+    --bg: #f0f4fa;
+    --surface: #ffffff;
+    --surface2: #f8fafd;
+    --border: #e2e8f0;
+    --text: #1e293b;
+    --text-muted: #64748b;
+    --radius: 14px;
+    --shadow: 0 4px 24px rgba(26,86,219,0.08);
+    --shadow-md: 0 8px 32px rgba(26,86,219,0.13);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ===== LOGIN PAGE ===== */
+  .login-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #1a56db 0%, #0e9f6e 100%);
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .login-page::before {
+    content: '';
+    position: absolute;
+    width: 500px; height: 500px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 50%;
+    top: -150px; right: -150px;
+  }
+
+  .login-page::after {
+    content: '';
+    position: absolute;
+    width: 350px; height: 350px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 50%;
+    bottom: -100px; left: -100px;
+  }
+
+  .login-card {
+    background: white;
+    border-radius: 22px;
+    width: 420px;
+    max-width: 100%;
+    box-shadow: 0 24px 64px rgba(0,0,0,0.22);
+    overflow: hidden;
+    position: relative;
+    z-index: 1;
+  }
+
+  .login-header {
+    background: linear-gradient(135deg, #1a56db, #1e429f);
+    padding: 30px 30px 25px;
+    text-align: center;
+    color: white;
+  }
+
+  .school-logo {
+    width: 58px; height: 58px;
+    background: rgba(255,255,255,0.18);
+    border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 14px;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    backdrop-filter: blur(6px);
+  }
+
+  .login-header h1 {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+  }
+
+  .login-header p {
+    font-size: 13px;
+    opacity: 0.78;
+    margin-top: 4px;
+  }
+
+  /* TABS */
+  .tab-bar {
+    display: flex;
+    border-bottom: 2px solid var(--border);
+    background: var(--surface2);
+  }
+
+  .tab-btn {
+    flex: 1;
+    padding: 15px;
+    background: none;
+    border: none;
+    font-family: 'Outfit', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-muted);
+    cursor: pointer;
+    position: relative;
+    transition: color 0.2s;
+  }
+
+  .tab-btn.active {
+    color: var(--primary);
+  }
+
+  .tab-btn.active::after {
+    content: '';
+    position: absolute;
+    bottom: -2px; left: 0; right: 0;
+    height: 2px;
+    background: var(--primary);
+    border-radius: 2px 2px 0 0;
+  }
+
+  /* PANELS */
+  .tab-panel { display: none; padding: 28px 30px; }
+  .tab-panel.active { display: block; }
+
+  .field-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .field-group { margin-bottom: 14px; }
+
+  .field-group input,
+  .field-group select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 15px;
+    color: var(--text);
+    background: var(--surface);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+  }
+
+  .field-group input:focus,
+  .field-group select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(26,86,219,0.12);
+  }
+
+  .btn-primary {
+    width: 100%;
+    padding: 13px;
+    background: linear-gradient(135deg, #1a56db, #1e429f);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    margin-top: 4px;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(26,86,219,0.35);
+  }
+
+  .btn-secondary {
+    width: 100%;
+    padding: 12px;
+    background: none;
+    color: var(--primary);
+    border: 1.5px solid var(--primary);
+    border-radius: 10px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+    margin-top: 10px;
+  }
+
+  .btn-secondary:hover { background: var(--primary-light); }
+
+  .switch-link {
+    text-align: center;
+    margin-top: 16px;
+    font-size: 13.5px;
+    color: var(--text-muted);
+  }
+
+  .switch-link a {
+    color: var(--primary);
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  .msg {
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 500;
+    margin-bottom: 12px;
+    display: none;
+  }
+
+  .msg.error { background: var(--danger-light); color: var(--danger); display: block; }
+  .msg.success { background: var(--accent-light); color: #057a55; display: block; }
+
+  .divider {
+    display: flex; align-items: center; gap: 10px;
+    margin: 16px 0;
+    color: var(--text-muted);
+    font-size: 12px;
+  }
+
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ===== DASHBOARD ===== */
+  .dashboard { display: none; min-height: 100vh; }
+
+  .dash-header {
+    background: linear-gradient(135deg, #1a56db, #1e429f);
+    color: white;
+    padding: 0 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 16px rgba(26,86,219,0.2);
+  }
+
+  .dash-header .logo-text {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+  }
+
+  .dash-header .logo-text span {
+    opacity: 0.65;
+    font-weight: 400;
+    font-size: 14px;
+    margin-left: 10px;
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  #clock {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    background: rgba(255,255,255,0.12);
+    padding: 6px 12px;
+    border-radius: 8px;
+  }
+
+  .btn-logout {
+    background: rgba(255,255,255,0.15);
+    color: white;
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .btn-logout:hover { background: rgba(255,255,255,0.25); }
+
+  .dash-body { padding: 28px; max-width: 1200px; margin: 0 auto; }
+
+  /* STATS GRID */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .stat-card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    border-top: 3px solid transparent;
+  }
+
+  .stat-card.blue { border-top-color: var(--primary); }
+  .stat-card.green { border-top-color: var(--accent); }
+  .stat-card.warn { border-top-color: #c27803; }
+  .stat-card.danger { border-top-color: var(--danger); }
+
+  .stat-label {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--text-muted);
+  }
+
+  .stat-value {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--primary);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .stat-card.green .stat-value { color: var(--accent); }
+  .stat-card.warn .stat-value { color: var(--warn); }
+  .stat-card.danger .stat-value { color: var(--danger); }
+
+  /* SURFACE BOXES */
+  .surface-box {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 22px;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+  }
+
+  .surface-box h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: var(--text);
+    padding-bottom: 12px;
+    border-bottom: 1.5px solid var(--border);
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+  }
+
+  .form-grid input,
+  .form-grid select {
+    padding: 11px 13px;
+    border: 1.5px solid var(--border);
+    border-radius: 9px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    background: var(--surface2);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .form-grid input:focus,
+  .form-grid select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(26,86,219,0.1);
+  }
+
+  .form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+  }
+
+  .btn-add {
+    padding: 11px 22px;
+    background: linear-gradient(135deg, #1a56db, #1e429f);
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+
+  .btn-add:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(26,86,219,0.3);
+  }
+
+  .btn-gen {
+    padding: 11px 22px;
+    background: var(--surface2);
+    color: var(--text);
+    border: 1.5px solid var(--border);
+    border-radius: 9px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .btn-gen:hover { background: var(--border); }
+
+  /* TOPBAR */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .topbar h2 {
+    font-size: 22px;
+    font-weight: 800;
+  }
+
+  .search-wrap { position: relative; }
+
+  .search-wrap input {
+    padding: 10px 14px 10px 38px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 14px;
+    width: 220px;
+    outline: none;
+    transition: border-color 0.2s;
+    background: var(--surface);
+  }
+
+  .search-wrap input:focus { border-color: var(--primary); }
+
+  .search-icon {
+    position: absolute;
+    left: 12px; top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    font-size: 14px;
+  }
+
+  /* TABLE */
+  .table-wrap {
+    overflow-x: auto;
+    border-radius: var(--radius);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+
+  thead th {
+    background: #1a56db;
+    color: white;
+    padding: 13px 14px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+  }
+
+  thead th:first-child { border-radius: 10px 0 0 0; }
+  thead th:last-child { border-radius: 0 10px 0 0; }
+
+  tbody td {
+    padding: 11px 14px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+  }
+
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: var(--primary-light); }
+
+  .grade-badge {
+    display: inline-block;
+    padding: 3px 11px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 13px;
+  }
+
+  .grade-A { background: var(--accent-light); color: #057a55; }
+  .grade-B { background: #ebf5ff; color: #1a56db; }
+  .grade-C { background: var(--warn-light); color: var(--warn); }
+  .grade-F { background: var(--danger-light); color: var(--danger); }
+
+  .idx-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    background: var(--surface2);
+    padding: 3px 8px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+  }
+
+  .btn-delete {
+    padding: 6px 14px;
+    background: var(--danger-light);
+    color: var(--danger);
+    border: 1px solid #fca5a5;
+    border-radius: 7px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .btn-delete:hover { background: #fecaca; }
+
+  .chart-box {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 22px;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+  }
+
+  .chart-box h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: var(--text);
+  }
+
+  /* ===== STUDENT DASHBOARD ===== */
+  .student-dash-body {
+    padding: 28px;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .welcome-banner {
+    background: linear-gradient(135deg, #1a56db, #0e9f6e);
+    color: white;
+    border-radius: 18px;
+    padding: 28px;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .welcome-banner::after {
+    content: '';
+    position: absolute;
+    width: 200px; height: 200px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 50%;
+    bottom: -80px; right: -60px;
+  }
+
+  .welcome-banner h2 {
+    font-size: 24px;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+
+  .welcome-banner p {
+    font-size: 14px;
+    opacity: 0.8;
+  }
+
+  /* RESULT LOOKUP */
+  .result-lookup-box {
+    background: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+
+  .lookup-header {
+    background: linear-gradient(135deg, #1e429f, #1a56db);
+    color: white;
+    padding: 18px 22px;
+  }
+
+  .lookup-header h3 {
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+
+  .lookup-header p {
+    font-size: 13px;
+    opacity: 0.75;
+  }
+
+  .lookup-body { padding: 22px; }
+
+  .lookup-input-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .lookup-input-row input {
+    flex: 1;
+    padding: 13px 16px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    background: var(--surface2);
+  }
+
+  .lookup-input-row input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(26,86,219,0.12);
+    background: white;
+  }
+
+  .btn-lookup {
+    padding: 13px 22px;
+    background: linear-gradient(135deg, #1a56db, #0e9f6e);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+
+  .btn-lookup:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 5px 16px rgba(26,86,219,0.3);
+  }
+
+  /* RESULT CARD */
+  .result-card {
+    display: none;
+    margin-top: 20px;
+    animation: slideUp 0.4s ease;
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .result-card.show { display: block; }
+
+  .result-card-inner {
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  .result-card-header {
+    padding: 18px 22px;
+    background: var(--surface2);
+    border-bottom: 1.5px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .result-card-header .student-name {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--text);
+  }
+
+  .result-card-header .student-meta {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 3px;
+  }
+
+  .result-grade-big {
+    width: 64px; height: 64px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px;
+    font-weight: 900;
+  }
+
+  .bg-A { background: var(--accent-light); color: #057a55; }
+  .bg-B { background: var(--primary-light); color: var(--primary); }
+  .bg-C { background: var(--warn-light); color: var(--warn); }
+  .bg-F { background: var(--danger-light); color: var(--danger); }
+
+  .marks-grid {
+    padding: 20px 22px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  .mark-item {
+    background: var(--surface2);
+    border-radius: 10px;
+    padding: 14px;
+    text-align: center;
+    border: 1px solid var(--border);
+  }
+
+  .mark-item .mark-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+
+  .mark-item .mark-value {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--primary);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .result-footer {
+    padding: 14px 22px;
+    background: var(--surface2);
+    border-top: 1.5px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .result-footer .status-badge {
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 14px;
+  }
+
+  .pass-badge { background: var(--accent-light); color: #057a55; }
+  .fail-badge { background: var(--danger-light); color: var(--danger); }
+
+  .result-footer .avg-text {
+    font-size: 15px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .result-footer .avg-text strong {
+    color: var(--text);
+    font-size: 18px;
+  }
+
+  .not-found-msg {
+    display: none;
+    margin-top: 16px;
+    background: var(--danger-light);
+    color: var(--danger);
+    border-radius: 10px;
+    padding: 14px 18px;
+    font-weight: 600;
+    font-size: 14px;
+    text-align: center;
+    border: 1px solid #fca5a5;
+  }
+
+  .not-found-msg.show { display: block; }
+
+  .hint-text {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 10px;
+    text-align: center;
+  }
+
+  /* Progress bar for marks */
+  .mark-bar-wrap { margin-top: 6px; }
+  .mark-bar-bg {
+    height: 6px;
+    background: var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-top: 4px;
+  }
+  .mark-bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    background: linear-gradient(90deg, #1a56db, #0e9f6e);
+    transition: width 0.6s ease;
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {}
+    .dash-body { padding: 16px; }
+    .student-dash-body { padding: 16px; }
+    .marks-grid { grid-template-columns: 1fr 1fr; }
+    .lookup-input-row { flex-direction: column; }
+    .btn-lookup { width: 100%; }
+ .home-link{
+display:block;
+width:100%;
+padding:12px;
+margin-top:10px;
+text-align:center;
+text-decoration:none;
+background:#2563eb;
+color:white;
+font-weight:bold;
+border-radius:8px;
+transition:0.3s ease;
+}
+
+.home-link:hover{
+background:#1d4ed8;
+transform:scale(1.03);
+}
+</style>
+</head>
+<body>
+  
+
+<!-- ===== LOGIN PAGE ===== -->
+<div id="loginPage">
+  <div class="login-page">
+    <div class="login-card">
+      <div class="login-header">
+        <div class="school-logo">GS</div>
+        <h1>GS REMERA / TSS</h1>
+        <p>School Management System</p>
+      </div>
+
+      <div class="tab-bar">
+        <button class="tab-btn active" id="tabLogin" onclick="switchTab('login')">Login</button>
+        <button class="tab-btn" id="tabCreate" onclick="switchTab('create')">Create Account</button>
+        
+      </div>
+
+      <!-- LOGIN PANEL -->
+      <div class="tab-panel active" id="panelLogin">
+        <div class="msg" id="loginMsg"></div>
+        <div class="field-group">
+          <label class="field-label">Role</label>
+          <select id="role">
+            <option value="">-- Select Role --</option>
+            <option value="teacher">Teacher</option>
+            <option value="student">Student</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Username</label>
+          <input type="text" id="username" placeholder="Enter username">
+        </div>
+        <div class="field-group">
+          <label class="field-label">Password</label>
+          <input type="password" id="password" placeholder="Enter password">
+        </div>
+        <button class="btn-primary" onclick="login()">Login</button>
+        <button class="btn-secondary" onclick="forgotPassword()">Forgot Password?</button>
+        <div class="switch-link">
+          No account yet? <a onclick="switchTab('create')">Create one here</a>
+        </div>
+      </div>
+      <div>
+ <a href="index.html" class="home-link">
+🏠Back Home
+</a></div>
+
+      <!-- CREATE ACCOUNT PANEL -->
+      <div class="tab-panel" id="panelCreate">
+        <div class="msg" id="createMsg"></div>
+        <div class="field-group">
+          <label class="field-label">Role</label>
+          <select id="newRole">
+            <option value="">-- Select Role --</option>
+            <option value="teacher">Teacher</option>
+            <option value="student">Student</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Full Name</label>
+          <input type="text" id="newFullName" placeholder="Enter your full name">
+        </div>
+        <div class="field-group">
+          <label class="field-label">Username</label>
+          <input type="text" id="newUsername" placeholder="Choose a username">
+        </div>
+        <div class="field-group">
+          <label class="field-label">Password</label>
+          <input type="password" id="newPassword" placeholder="Create a password">
+        </div>
+        <div class="field-group">
+          <label class="field-label">Confirm Password</label>
+          <input type="password" id="confirmPassword" placeholder="Repeat the password">
+        </div>
+        <button class="btn-primary" onclick="createAccount()">Create Account</button>
+        <div class="switch-link">
+          Already have an account? <a onclick="switchTab('login')">Login here</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TEACHER DASHBOARD ===== -->
+<div id="teacherDash" class="dashboard">
+  <div class="dash-header">
+    <div class="logo-text">GS REMERA / TSS <span>Teacher Dashboard</span></div>
+    <div class="header-right">
+      <div id="clock"></div>
+      <button class="btn-logout" onclick="logout()">Logout</button>
+    </div>
+  </div>
+
+  <div class="dash-body">
+    <div class="topbar">
+      <h2>Marks Management</h2>
+      <div class="search-wrap">
+        <span class="search-icon">&#128269;</span>
+        <input type="text" id="search" placeholder="Search student..." oninput="searchStudent()">
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card blue">
+        <div class="stat-label">Total Students</div>
+        <div class="stat-value" id="totalStudents">0</div>
+      </div>
+      <div class="stat-card green">
+        <div class="stat-label">Average Score</div>
+        <div class="stat-value" id="avg">0</div>
+      </div>
+      <div class="stat-card warn">
+        <div class="stat-label">Pass</div>
+        <div class="stat-value" id="pass">0</div>
+      </div>
+      <div class="stat-card danger">
+        <div class="stat-label">Fail</div>
+        <div class="stat-value" id="fail">0</div>
+      </div>
+    </div>
+
+    <div class="surface-box">
+      <h3>Add Student Marks</h3>
+      <div class="form-grid">
+        <input type="text" id="name" placeholder="Student Name">
+        <input type="text" id="indexNum" placeholder="Index Number (e.g. GS/2024/001)">
+        <select id="class">
+          <option>S1</option><option>S2</option><option>S3</option>
+          <option>S4</option><option>S5</option><option>S6</option>
+          <option>l3</option><option>l4</option><option>l5</option>
+        </select>
+        <select id="department">
+          <option>Primary</option><option>Secondary</option><option>TSS</option>
+        </select>
+        <input type="number" id="m1" placeholder="Subject 1 (out of 100)" min="0" max="100">
+        <input type="number" id="m2" placeholder="Subject 2 (out of 100)" min="0" max="100">
+        <input type="number" id="m3" placeholder="Subject 3 (out of 100)" min="0" max="100">
+      </div>
+      <div class="form-actions">
+        <button class="btn-gen" onclick="generateName()">Generate Name</button>
+        <button class="btn-add" onclick="addStudent()">Add Student</button>
+      </div>
+    </div>
+
+    <div class="surface-box">
+      <h3>Students Table</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Index No.</th>
+              <th>Name</th>
+              <th>Class</th>
+              <th>Department</th>
+              <th>Sub 1</th>
+              <th>Sub 2</th>
+              <th>Sub 3</th>
+              <th>Total</th>
+              <th>Average</th>
+              <th>Grade</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="chart-box">
+      <h3>Performance Chart</h3>
+      <canvas id="chart"></canvas>
+    </div>
+  </div>
+</div>
+
+<!-- ===== STUDENT DASHBOARD ===== -->
+<div id="studentDash" class="dashboard">
+  <div class="dash-header">
+    <div class="logo-text">GS REMERA / TSS <span>Student Portal</span></div>
+    <div class="header-right">
+      <div id="clockStudent"></div>
+      <button class="btn-logout" onclick="logout()">Logout</button>
+    </div>
+  </div>
+
+  <div class="student-dash-body">
+    <div class="welcome-banner">
+      <h2 id="studentWelcome">Welcome!</h2>
+      <p>GS REMERA / TSS Student Portal - Check your academic results below</p>
+    </div>
+
+    <!-- RESULT LOOKUP -->
+    <div class="result-lookup-box">
+      <div class="lookup-header">
+        <h3>Check Your Results</h3>
+        <p>Enter your index number to view your marks and grade</p>
+      </div>
+      <div class="lookup-body">
+        <div class="lookup-input-row">
+          <input
+            type="text"
+            id="lookupIndex"
+            placeholder="GS/2024/001"
+            oninput="this.value=this.value.toUpperCase()"
+            onkeyup="if(event.key==='Enter') lookupResult()"
+          >
+          <button class="btn-lookup" onclick="lookupResult()">Check Result</button>
+        </div>
+        <p class="hint-text">Type your index number exactly as given by your teacher</p>
+
+        <!-- RESULT DISPLAY -->
+        <div class="result-card" id="resultCard">
+          <div class="result-card-inner">
+            <div class="result-card-header">
+              <div>
+                <div class="student-name" id="resName"></div>
+                <div class="student-meta" id="resMeta"></div>
+              </div>
+              <div class="result-grade-big" id="resGradeBig"></div>
+            </div>
+            <div class="marks-grid">
+              <div class="mark-item">
+                <div class="mark-label">Subject 1</div>
+                <div class="mark-value" id="resSub1">--</div>
+                <div class="mark-bar-wrap">
+                  <div class="mark-bar-bg">
+                    <div class="mark-bar-fill" id="barSub1" style="width:0%"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="mark-item">
+                <div class="mark-label">Subject 2</div>
+                <div class="mark-value" id="resSub2">--</div>
+                <div class="mark-bar-wrap">
+                  <div class="mark-bar-bg">
+                    <div class="mark-bar-fill" id="barSub2" style="width:0%"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="mark-item">
+                <div class="mark-label">Subject 3</div>
+                <div class="mark-value" id="resSub3">--</div>
+                <div class="mark-bar-wrap">
+                  <div class="mark-bar-bg">
+                    <div class="mark-bar-fill" id="barSub3" style="width:0%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="result-footer">
+              <span class="status-badge" id="resStatus"></span>
+              <span class="avg-text">Average: <strong id="resAvg"></strong></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="not-found-msg" id="notFoundMsg">
+          No results found for that index number. Please check and try again.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =================== USERS =================== */
+let users = JSON.parse(localStorage.getItem("users")) || [
+  { role:"teacher", username:"teacher1", password:"1234", fullName:"Teacher One" },
+  { role:"teacher", username:"teacher2", password:"5678", fullName:"Teacher Two" },
+  { role:"student", username:"student1", password:"1111", fullName:"Student One" },
+  { role:"student", username:"student2", password:"2222", fullName:"Student Two" }
+];
+localStorage.setItem("users", JSON.stringify(users));
+let subjectsMap = {
+  nursery: ["literacy", "numeracy", "play"],
+  primary: ["math", "science", "english"],
+  secondary: ["math", "biology", "physics"],
+  tss: ["math", "entrepreneurship", "computer"]
+};
+
+/* =================== STUDENTS DATA =================== */
+let students = JSON.parse(localStorage.getItem("students")) || [];
+let myChart;
+let currentUser = null;
+
+/* =================== TABS =================== */
+function switchTab(tab) {
+  document.getElementById("tabLogin").classList.toggle("active", tab==="login");
+  document.getElementById("tabCreate").classList.toggle("active", tab==="create");
+  document.getElementById("panelLogin").classList.toggle("active", tab==="login");
+  document.getElementById("panelCreate").classList.toggle("active", tab==="create");
+  clearMsg("loginMsg");
+  clearMsg("createMsg");
+}
+
+/* =================== MESSAGES =================== */
+function showMsg(id, text, type) {
+  let el = document.getElementById(id);
+  el.textContent = text;
+  el.className = "msg " + type;
+}
+
+function clearMsg(id) {
+  let el = document.getElementById(id);
+  el.textContent = "";
+  el.className = "msg";
+}
+
+
+/* =================== CREATE ACCOUNT =================== */
+function createAccount() {
+  let role        = document.getElementById("newRole").value;
+  let fullName    = document.getElementById("newFullName").value.trim();
+  let username    = document.getElementById("newUsername").value.trim();
+  let password    = document.getElementById("newPassword").value.trim();
+  let confirmPwd  = document.getElementById("confirmPassword").value.trim();
+
+  if (!role || !fullName || !username || !password || !confirmPwd) {
+    showMsg("createMsg", "Uzuza ibice byose .", "error"); return;
+  }
+  if (password !== confirmPwd) {
+    showMsg("createMsg", "Passwords zitangana. Ongera ugerageze.", "error"); return;
+  }
+  if (password.length < 4) {
+    showMsg("createMsg", "Password igomba kuba nibura inyuguti 4.", "error"); return;
+  }
+  let exists = users.find(u => u.username.toLowerCase() === username.toLowerCase());
+  if (exists) {
+    showMsg("createMsg", "Username iri aho. Hitamo irindi.", "error"); return;
+  }
+
+  users.push({ role, fullName, username, password });
+  localStorage.setItem("users", JSON.stringify(users));
+  showMsg("createMsg", "Account yakozwe neza! Injira hano.", "success");
+
+  document.getElementById("newRole").value = "";
+  document.getElementById("newFullName").value = "";
+  document.getElementById("newUsername").value = "";
+  document.getElementById("newPassword").value = "";
+  document.getElementById("confirmPassword").value = "";
+
+  setTimeout(() => switchTab("login"), 1500);
+}
+
+/* =================== LOGIN =================== */
+function login() {
+  let role     = document.getElementById("role").value;
+  let username = document.getElementById("username").value.trim();
+  let password = document.getElementById("password").value.trim();
+
+  if (!role || !username || !password) {
+    showMsg("loginMsg", "Uzuza ibice byose.", "error"); return;
+  }
+
+  let user = users.find(u =>
+    u.role === role &&
+    u.username === username &&
+    u.password === password
+  );
+
+  if (!user) {
+    showMsg("loginMsg", "Username cyangwa Password ntabwo ariyo.", "error"); return;
+  }
+
+  currentUser = user;
+  document.getElementById("loginPage").style.display = "none";
+
+  if (role === "teacher") {
+    document.getElementById("teacherDash").style.display = "block";
+    displayStudents();
+  } else {
+    document.getElementById("studentDash").style.display = "block";
+    let name = user.fullName || user.username;
+    document.getElementById("studentWelcome").textContent = "Welcome, " + name + "!";
+  }
+}
+
+/* =================== FORGOT PASSWORD =================== */
+function forgotPassword() {
+  let username = prompt("Injiza username yawe:");
+  if (!username) return;
+  let user = users.find(u => u.username === username.trim());
+  if (!user) { alert("Umuturage ntabwo abonetse."); return; }
+  alert("Password ya '" + username + "': " + user.password);
+}
+
+
+/* =================== GENERATE NAME =================== */
+function generateName() {
+  let names = ["Aline","Kevin","Diane","Eric","Grace","Hussein","Yvette","Jean","Claude","Marie"];
+  document.getElementById("name").value = names[Math.floor(Math.random()*names.length)];
+  // also generate index
+  let num = String(Math.floor(Math.random()*900)+100);
+  let year = new Date().getFullYear();
+  document.getElementById("indexNum").value = "GS/" + year + "/" + num;
+}
+
+/* =================== ADD STUDENT =================== */
+function addStudent() {
+  let name   = document.getElementById("name").value.trim();
+  let index  = document.getElementById("indexNum").value.trim().toUpperCase();
+  let cls    = document.getElementById("class").value;
+  let dept   = document.getElementById("department").value;
+  let m1     = Number(document.getElementById("m1").value);
+  let m2     = Number(document.getElementById("m2").value);
+  let m3     = Number(document.getElementById("m3").value);
+
+  if (!name) { alert("Injiza izina ry'umunyeshuri."); return; }
+  if (!index) { alert("Injiza Index Number."); return; }
+
+  let dupIndex = students.find(s => s.index === index);
+  if (dupIndex) { alert("Index Number " + index + " imaze gukoreshwa!"); return; }
+
+  let total = m1 + m2 + m3;
+  let avg   = (total / 3).toFixed(1);
+  let grade = avg >= 70 ? "A" : avg >= 60 ? "B" : avg >= 50 ? "C" : "F";
+
+  students.push({ name, index, cls, dept, m1, m2, m3, total, avg, grade });
+  localStorage.setItem("students", JSON.stringify(students));
+
+  // clear
+  document.getElementById("name").value = "";
+  document.getElementById("indexNum").value = "";
+  document.getElementById("m1").value = "";
+  document.getElementById("m2").value = "";
+  document.getElementById("m3").value = "";
+
+  displayStudents();
+}
+
+/* =================== DISPLAY =================== */
+function displayStudents() {
+  let tbody = document.getElementById("tableBody");
+  tbody.innerHTML = "";
+  students.forEach((s, i) => {
+    tbody.innerHTML += `
+      <tr>
+        <td><span class="idx-badge">${s.index||"--"}</span></td>
+        <td style="font-weight:600;text-align:left">${s.name}</td>
+        <td>${s.cls}</td>
+        <td>${s.dept}</td>
+        <td>${s.m1}</td>
+        <td>${s.m2}</td>
+        <td>${s.m3}</td>
+        <td><strong>${s.total}</strong></td>
+        <td>${s.avg}</td>
+        <td><span class="grade-badge grade-${s.grade}">${s.grade}</span></td>
+        <td><button class="btn-delete" onclick="deleteStudent(${i})">Delete</button></td>
+      </tr>`;
+  });
+  updateSummary();
+  updateChart();
+}
+
+/* =================== DELETE =================== */
+function deleteStudent(i) {
+  if (!confirm("Urafasha gusiba uyu munyeshuri?")) return;
+  students.splice(i, 1);
+  localStorage.setItem("students", JSON.stringify(students));
+  displayStudents();
+}
+
+/* =================== SUMMARY =================== */
+function updateSummary() {
+  let totalAvg = 0, pass = 0, fail = 0;
+  students.forEach(s => {
+    totalAvg += Number(s.avg);
+    s.grade !== "F" ? pass++ : fail++;
+  });
+  document.getElementById("totalStudents").textContent = students.length;
+  document.getElementById("avg").textContent = students.length ? (totalAvg/students.length).toFixed(1) : 0;
+  document.getElementById("pass").textContent = pass;
+  document.getElementById("fail").textContent = fail;
+}
+
+/* =================== SEARCH =================== */
+function searchStudent() {
+  let input = document.getElementById("search").value.toLowerCase();
+  document.querySelectorAll("#tableBody tr").forEach(row => {
+    row.style.display = row.innerText.toLowerCase().includes(input) ? "" : "none";
+  });
+}
+
+/* =================== CHART =================== */
+function updateChart() {
+  let ctx = document.getElementById("chart");
+  if (myChart) myChart.destroy();
+  myChart = new Chart(ctx, {
+    type: "bar",
+    data: {
+      labels: students.map(s => s.name),
+      datasets: [{
+        label: "Average Score",
+        data: students.map(s => s.avg),
+        backgroundColor: students.map(s =>
+          s.grade==="A" ? "rgba(14,159,110,0.7)" :
+          s.grade==="B" ? "rgba(26,86,219,0.7)" :
+          s.grade==="C" ? "rgba(194,120,3,0.7)" : "rgba(224,36,36,0.7)"
+        ),
+        borderRadius: 6
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { display: false } },
+      scales: {
+        y: { beginAtZero: true, max: 100,
+          grid: { color: "rgba(0,0,0,0.05)" }
+        },
+        x: { grid: { display: false } }
+      }
+    }
+  });
+}
+
+/* =================== STUDENT RESULT LOOKUP =================== */
+function lookupResult() {
+  let indexInput = document.getElementById("lookupIndex").value.trim().toUpperCase();
+  let resultCard = document.getElementById("resultCard");
+  let notFound   = document.getElementById("notFoundMsg");
+
+  resultCard.classList.remove("show");
+  notFound.classList.remove("show");
+
+  if (!indexInput) {
+    notFound.textContent = "Injiza Index Number yawe mbere.";
+    notFound.classList.add("show");
+    return;
+  }
+
+  let student = students.find(s => s.index && s.index.toUpperCase() === indexInput);
+
+  if (!student) {
+    notFound.textContent = "Nta result ibonetse kuri Index: " + indexInput + ". Baza umwarimu wawe.";
+    notFound.classList.add("show");
+    return;
+  }
+
+  // Fill result card
+  document.getElementById("resName").textContent = student.name;
+  document.getElementById("resMeta").textContent =
+    "Class: " + student.cls + "  |  " + student.dept + "  |  Index: " + student.index;
+
+  document.getElementById("resSub1").textContent = student.m1;
+  document.getElementById("resSub2").textContent = student.m2;
+  document.getElementById("resSub3").textContent = student.m3;
+  document.getElementById("resAvg").textContent  = student.avg + " / 100";
+
+  let gradeBig = document.getElementById("resGradeBig");
+  gradeBig.textContent = student.grade;
+  gradeBig.className = "result-grade-big bg-" + student.grade;
+
+  let statusEl = document.getElementById("resStatus");
+  if (student.grade === "F") {
+    statusEl.textContent = "FAILED";
+    statusEl.className = "status-badge fail-badge";
+  } else {
+    statusEl.textContent = "PASSED";
+    statusEl.className = "status-badge pass-badge";
+  }
+
+  // Animate bars
+  setTimeout(() => {
+    document.getElementById("barSub1").style.width = student.m1 + "%";
+    document.getElementById("barSub2").style.width = student.m2 + "%";
+    document.getElementById("barSub3").style.width = student.m3 + "%";
+  }, 100);
+
+  resultCard.classList.add("show");
+}
+
+/* =================== CLOCK =================== */
+function updateClock() {
+  let str = new Date().toLocaleString();
+  let c1 = document.getElementById("clock");
+  let c2 = document.getElementById("clockStudent");
+  if (c1) c1.textContent = str;
+  if (c2) c2.textContent = str;
+}
+setInterval(updateClock, 1000);
+updateClock();
+
+/* =================== LOGOUT =================== */
+function logout() {
+  currentUser = null;
+  location.reload();
+}
+function goHome(){
+
+/* show login/home page */
+document.getElementById("loginPage").style.display = "flex";
+
+/* hide other pages */
+document.getElementById("registerBox").style.display = "none";
+document.getElementById("teacherDash").style.display = "none";
+document.getElementById("studentDash").style.display = "none";
+
+/* optional clear inputs */
+document.getElementById("username").value = "";
+document.getElementById("password").value = "";
+
+}
+</script>
+</body>
+</html>
